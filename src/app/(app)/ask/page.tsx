@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { AskPanel } from "@/components/AskPanel";
 import { Disclaimer } from "@/components/Disclaimer";
-import { JURISDICTIONS, suggestJurisdiction } from "@/lib/jurisdictions";
+import { DEFAULT_JURISDICTION_ID, JURISDICTIONS, suggestJurisdiction } from "@/lib/jurisdictions";
 import { CATEGORY_IDS } from "@/lib/categories";
 
 export const metadata = { title: "Ask LEX" };
@@ -25,7 +25,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
       <Disclaimer />
       <AskPanel
         jurisdictions={JURISDICTIONS.map((j) => ({ id: j.id, name: j.name, coverage: j.coverage }))}
-        defaultJurisdictionId={suggested?.id ?? "gb-eng"}
+        defaultJurisdictionId={suggested?.id ?? DEFAULT_JURISDICTION_ID}
         defaultLanguage="en"
         defaultCategory={defaultCategory}
       />
