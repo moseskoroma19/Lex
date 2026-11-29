@@ -27,6 +27,10 @@ LEX provides legal information, not legal advice. This is shown throughout the a
    shown as **unverified** with a warning, never as a source. A plausible-looking but invented link fails this check.
 4. **Uncertainty and currency.** Each reference carries "in force / recently amended / change pending / check
    currency", and each answer lists its assumptions and confidence.
+5. **Research guides (leads, not sources).** A jurisdiction can carry a research guide (`src/lib/guides/`) listing
+   the statutes that usually govern each area of law, with their status (in force, reform pending, recently enacted,
+   repealed, or bill). The assistant sees the entries for the selected area as places to start looking. Nothing in a
+   guide can be cited: references still have to be retrieved and pass the check in step 3.
 
 ## Project layout
 
@@ -43,7 +47,9 @@ src/
   lib/
     assistant.ts              Claude call, research loop, verification
     prompt.ts                 System prompt and jurisdiction context
-    jurisdictions.ts          Jurisdiction registry (add countries here)
+    jurisdictions.ts          Jurisdiction registry (add countries here; Ghana is the default)
+    legal-guide.ts            Research guide types and prompt rendering
+    guides/ghana.ts           Ghana research guide across all legal categories
     legal-answer.ts           Answer schema (Zod -> JSON schema)
     verify.ts                 Citation verification
     crypto.ts                 Encryption at rest

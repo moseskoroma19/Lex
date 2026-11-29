@@ -1,6 +1,7 @@
 import type { Jurisdiction } from "./jurisdictions";
 import { sourcesFor } from "./jurisdictions";
 import { categoryLabel, languageLabel } from "./categories";
+import { renderGuide } from "./legal-guide";
 
 /**
  * The stable part of the system prompt. Kept free of dates, ids and
@@ -51,5 +52,5 @@ export function jurisdictionContext(opts: {
 - Where the user can find free help: ${j.helpPointer}
 ${j.coverage === "beta" ? "- LEX coverage for this jurisdiction is in beta. Be especially careful to verify sources and say where coverage is thin.\n" : ""}
 Your web tools can only reach these approved sources:
-${sources}`;
+${sources}${j.guide ? `\n\n${renderGuide(j.guide, category)}` : ""}`;
 }

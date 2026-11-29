@@ -7,10 +7,16 @@
  * actually retrieved (see lib/verify.ts). Adding a country is a data change
  * here, not a code change.
  *
+ * The list order is the order users see. Ghana is first and is the default
+ * when the visitor's location does not match a jurisdiction.
+ *
  * coverage:
  *   "core" - sources reviewed and the jurisdiction is tested end to end.
  *   "beta" - sources listed but not yet reviewed by a qualified lawyer.
  */
+
+import type { ResearchGuide } from "./legal-guide";
+import { GHANA_GUIDE } from "./guides/ghana";
 
 export type LegalSystem = "common_law" | "civil_law" | "mixed";
 export type Coverage = "core" | "beta";
@@ -36,6 +42,8 @@ export interface Jurisdiction {
   notes: string;
   /** Default emergency or legal-aid pointer shown in urgent cases */
   helpPointer: string;
+  /** Statutes to start research from, by area of law. Leads only, never citations. */
+  guide?: ResearchGuide;
 }
 
 const US_FEDERAL_SOURCES: OfficialSource[] = [
@@ -47,6 +55,28 @@ const US_FEDERAL_SOURCES: OfficialSource[] = [
 ];
 
 export const JURISDICTIONS: Jurisdiction[] = [
+  {
+    id: "gh",
+    name: "Ghana",
+    country: "GH",
+    legalSystem: "common_law",
+    coverage: "core",
+    sources: [
+      { domain: "ghalii.org", label: "GhaLII (legislation and judgments)" },
+      { domain: "judicial.gov.gh", label: "Judicial Service of Ghana" },
+      { domain: "parliament.gh", label: "Parliament of Ghana (bills and Acts)" },
+      { domain: "gra.gov.gh", label: "Ghana Revenue Authority" },
+      { domain: "lc.gov.gh", label: "Lands Commission" },
+      { domain: "orc.gov.gh", label: "Office of the Registrar of Companies" },
+      { domain: "gis.gov.gh", label: "Ghana Immigration Service" },
+      { domain: "dataprotection.org.gh", label: "Data Protection Commission" },
+    ],
+    notes:
+      "Ghanaian law comes from the 1992 Constitution, Acts of Parliament, earlier decrees and laws still in force (NLCD, NRCD, SMCD, PNDCL), subsidiary legislation (L.I., C.I.), the common law and customary law. Customary law often matters in land, marriage and succession, so ask about it when relevant. Online consolidations of Ghanaian legislation often lag behind amendments, and many statutes are amended every budget cycle (especially tax). Mark Ghanaian provisions as needing a currency check unless the retrieved source shows the amendment date. Several reforms were pending in 2026 (labour, rent, intestate succession, consumer protection): never treat a bill as law.",
+    helpPointer:
+      "Legal Aid Commission of Ghana, the Commission on Human Rights and Administrative Justice (CHRAJ), or the Domestic Violence and Victim Support Unit (DOVVSU) of the Ghana Police Service. In an emergency call 112.",
+    guide: GHANA_GUIDE,
+  },
   {
     id: "gb-eng",
     name: "England & Wales",
@@ -156,22 +186,6 @@ export const JURISDICTIONS: Jurisdiction[] = [
     helpPointer: "Citizens Information (citizensinformation.ie) or FLAC (flac.ie). In an emergency call 112 or 999.",
   },
   {
-    id: "gh",
-    name: "Ghana",
-    country: "GH",
-    legalSystem: "common_law",
-    coverage: "core",
-    sources: [
-      { domain: "ghalii.org", label: "GhaLII" },
-      { domain: "judicial.gov.gh", label: "Judicial Service of Ghana" },
-      { domain: "parliament.gh", label: "Parliament of Ghana" },
-      { domain: "gra.gov.gh", label: "Ghana Revenue Authority" },
-    ],
-    notes:
-      "Online consolidations of Ghanaian legislation can lag behind amendments. Always mark Ghanaian provisions as needing a currency check unless the retrieved source shows the amendment date.",
-    helpPointer: "Legal Aid Commission of Ghana or the Commission on Human Rights and Administrative Justice (CHRAJ). In an emergency call 112.",
-  },
-  {
     id: "ke",
     name: "Kenya",
     country: "KE",
@@ -233,6 +247,9 @@ export const JURISDICTIONS: Jurisdiction[] = [
 ];
 
 const BY_ID = new Map(JURISDICTIONS.map((j) => [j.id, j]));
+
+/** Used when the visitor's location does not match a jurisdiction. */
+export const DEFAULT_JURISDICTION_ID = "gh";
 
 export function getJurisdiction(id: string): Jurisdiction | undefined {
   return BY_ID.get(id);
