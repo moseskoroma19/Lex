@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Understand the law where you live. LEX explains your rights, options and next steps for your jurisdiction, with verified sources.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
