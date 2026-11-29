@@ -22,12 +22,11 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/ask" className="btn btn-primary">Describe your situation</Link>
-            <Link href="#how" className="btn btn-ghost">How it works</Link>
           </div>
         </div>
       </section>
 
-      <section id="how" className="py-6">
+      <section className="py-6">
         <FeatureButtons
           features={[
             { title: "Jurisdiction first", description: "Pick your country or state, or let it be suggested from your location. Answers use that jurisdiction's law, and flag where another might apply." },
