@@ -29,12 +29,12 @@ export default function Home() {
             Understand your legal situation, with the law that actually applies to you.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted">
-            Describe what happened in plain words. LEX researches the official legislation and case law for your
-            jurisdiction and explains your rights, options, risks and next steps, with every source linked and checked.
+            Describe what happened in plain words. We research the official legislation and case law for your
+            jurisdiction and explain your rights, options, risks and next steps, with every source linked and checked.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/ask" className="btn btn-primary">Describe your situation</Link>
-            <Link href="#how" className="btn btn-ghost">How LEX works</Link>
+            <Link href="#how" className="btn btn-ghost">How it works</Link>
           </div>
         </div>
         <div className="card p-6">
@@ -53,8 +53,8 @@ export default function Home() {
       <section id="how" className="py-6">
         <FeatureButtons
           features={[
-            { title: "Jurisdiction first", description: "Pick your country or state, or let LEX suggest it from your location. Answers use that jurisdiction's law, and flag where another might apply." },
-            { title: "No invented citations", description: "LEX can only cite pages it retrieved from approved official sources while answering. Anything it cannot match is clearly marked as unverified." },
+            { title: "Jurisdiction first", description: "Pick your country or state, or let it be suggested from your location. Answers use that jurisdiction's law, and flag where another might apply." },
+            { title: "No invented citations", description: "Answers can only cite pages retrieved from approved official sources while answering. Anything it cannot match is clearly marked as unverified." },
             { title: "Honest about uncertainty", description: "Every answer lists its assumptions, what it is unsure about, and whether you should speak to a lawyer, with urgent deadlines up front." },
           ]}
         />
@@ -68,7 +68,7 @@ export default function Home() {
         />
         <LinkDropdown
           title="Jurisdictions"
-          summary={`${JURISDICTIONS.length} jurisdictions. Pick one to see what LEX covers there.`}
+          summary={`${JURISDICTIONS.length} jurisdictions. Pick one to see what is covered there.`}
           items={JURISDICTIONS.map((j) => ({
             href: `/jurisdictions/${j.id}`,
             label: j.name,

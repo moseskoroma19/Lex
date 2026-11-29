@@ -49,9 +49,6 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
                   Relevant laws in{" "}
                   <Link href={`/jurisdictions/${j.id}`} className="underline underline-offset-4">{j.name}</Link>
                 </h2>
-                <p className="mt-2 text-sm text-muted">
-                  {entries.length} {entries.length === 1 ? "law" : "laws"} LEX starts from for {c.label.toLowerCase()} in {j.name}.
-                </p>
               </div>
               <GuideList jurisdictionId={j.id} entries={entries} />
               <GuideNotes notes={notes} />
@@ -63,8 +60,8 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
         <section className="space-y-4">
           <h2 className="font-display text-2xl font-semibold">Other jurisdictions</h2>
           <p className="max-w-3xl text-sm text-muted">
-            LEX does not have a research guide for these yet. It still answers {c.label.toLowerCase()} questions for them by searching
-            their official sources, and links every source it cites.
+            There is no list of main laws for these yet. Questions about {c.label.toLowerCase()} are still answered by searching their
+            official sources, with every source linked.
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {without.map((j) => (

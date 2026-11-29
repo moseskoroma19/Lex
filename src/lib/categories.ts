@@ -63,7 +63,7 @@ export const CATEGORIES = [
     id: "other",
     label: "Other / not sure",
     description:
-      "Not sure which area applies? Describe what happened and LEX will work it out.",
+      "Not sure which area applies? Describe what happened and it will be worked out for you.",
   },
 ] as const;
 

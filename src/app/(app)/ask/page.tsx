@@ -28,7 +28,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
       <div>
         <h1 className="font-display text-3xl font-semibold">What's happening?</h1>
         <p className="mt-2 text-muted">
-          Describe your situation in your own words. LEX will research the law for your jurisdiction and give you a structured answer
+          Describe your situation in your own words. We will research the law for your jurisdiction and give you a structured answer
           with verified sources.
           {!chosen && suggested && <> Based on your location we've selected <strong>{suggested.name}</strong>; change it if that's wrong.</>}
         </p>

@@ -54,7 +54,7 @@ export function classifyDbError(e: unknown): Kind | null {
 
 const DEV_HINT: Record<Kind, string> = {
   not_configured: "Set DATABASE_URL in .env.local to your Postgres database, then restart the app.",
-  unreachable: "LEX can't connect to the database in DATABASE_URL. Check that Postgres is running and the address, user and password are right.",
+  unreachable: "The app can't connect to the database in DATABASE_URL. Check that Postgres is running and the address, user and password are right.",
   not_migrated: "The database tables are missing or out of date. Run `npm run db:migrate`, then try again.",
   other: "A database query failed. See the server console for details.",
 };
@@ -68,5 +68,5 @@ export function dbErrorMessage(e: unknown, where: string): string | null {
   if (!kind) return null;
   console.error(`[lex] database error in ${where} (${kind}):`, e);
   if (process.env.NODE_ENV !== "production") return `Setup problem: ${DEV_HINT[kind]}`;
-  return "LEX can't reach its database right now. Please try again in a few minutes.";
+  return "The service can't reach its database right now. Please try again in a few minutes.";
 }

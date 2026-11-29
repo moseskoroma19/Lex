@@ -4,7 +4,7 @@ import { getCategory } from "@/lib/categories";
 import type { Jurisdiction } from "@/lib/jurisdictions";
 import { guideEntriesFor, guideNotesFor } from "@/lib/legal-guide";
 
-/** What an area of law covers in a jurisdiction, and the laws LEX starts from. Same content as the area page. */
+/** What an area of law covers in a jurisdiction, and the main laws. Same content as the area page. */
 export function AreaInfo({ jurisdiction: j, categoryId }: { jurisdiction: Jurisdiction; categoryId: string }) {
   const c = getCategory(categoryId);
   if (!c || c.id === "other") return null;
@@ -20,17 +20,13 @@ export function AreaInfo({ jurisdiction: j, categoryId }: { jurisdiction: Jurisd
       </div>
       {j.guide ? (
         <>
-          <p className="text-sm text-muted">
-            {entries.length} {entries.length === 1 ? "law" : "laws"} LEX starts from for {c.label.toLowerCase()} in {j.name}. Open one to
-            read about it and its official text.
-          </p>
           <GuideList jurisdictionId={j.id} entries={entries} />
           <GuideNotes notes={notes} />
           <GuideCaveat guide={j.guide} />
         </>
       ) : (
         <p className="max-w-3xl text-sm text-muted">
-          LEX doesn&apos;t have a list of the main {j.name} laws for this area yet. It still answers by searching these official sources:{" "}
+          There is no list of the main {j.name} laws for this area yet. Questions are still answered by searching these official sources:{" "}
           {j.sources.map((s) => s.domain).join(", ")}.
         </p>
       )}

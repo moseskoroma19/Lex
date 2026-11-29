@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ jurisdict
 }
 
 const STATUS_WARNING: Partial<Record<string, string>> = {
-  repealed: "This law has been repealed. LEX lists it so it is not relied on by mistake.",
+  repealed: "This law has been repealed. It is listed so it is not relied on by mistake.",
   bill: "This is a bill before Parliament, not law. It has no legal effect unless it is passed and assented to.",
   reform_pending: "A replacement or major amendment has been proposed. Check the current position before relying on this law.",
 };
@@ -68,7 +68,7 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
             <h2 className="font-display text-2xl font-semibold">What it covers</h2>
             <p className="text-lg">{entry.note}</p>
             <p className="text-xs text-muted">
-              LEX&apos;s plain-language summary, checked on {guide.checkedOn}. It is not the text of the law: read the official text below
+              Plain-language summary, checked on {guide.checkedOn}. It is not the text of the law: read the official text below
               before relying on any provision.
             </p>
           </div>
@@ -174,8 +174,8 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
           ) : (
             !detail?.pdf && (
               <p className="max-w-3xl text-sm text-muted">
-                LEX has not linked the official text of this law yet. When you ask about it, LEX searches the official {j.name} sources and
-                links the text it finds.
+                The official text of this law is not linked yet. When you ask about it, the official {j.name} sources are searched and
+                the text found is linked.
               </p>
             )
           )}
@@ -184,7 +184,7 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
         <section className="card flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <h2 className="font-display text-xl font-semibold">Does this law apply to you?</h2>
-            <p className="mt-1 text-sm text-muted">Describe your situation and LEX will check the current official text for you.</p>
+            <p className="mt-1 text-sm text-muted">Describe your situation and the current official text will be checked for you.</p>
           </div>
           <Link href={`/ask?category=${askCategory}&jurisdiction=${j.id}`} className="btn btn-primary">
             Describe your problem

@@ -3,7 +3,7 @@ import { entrySlug, SOURCE_KIND_LABEL, SOURCE_KIND_ORDER, STATUS_LABEL_PUBLIC, t
 
 /**
  * Shows research-guide entries as small title-only buttons, grouped by type of source.
- * Each opens the law's own page in LEX, where its description, status and official text are.
+ * Each opens the law's own page, where its description, status and official text are.
  * Repealed laws and bills keep a short tag so they are never mistaken for current law.
  */
 export function GuideList({ jurisdictionId, entries }: { jurisdictionId: string; entries: GuideEntry[] }) {
@@ -51,9 +51,9 @@ export function GuideNotes({ notes }: { notes: GuideNote[] }) {
 export function GuideCaveat({ guide }: { guide: ResearchGuide }) {
   return (
     <p className="text-xs text-muted">
-      Titles and citations checked on {guide.checkedOn}. This list shows where LEX starts its research. It is not a statement that a
-      provision applies to you or is current: LEX retrieves and checks the official text every time it answers, and anything marked
-      as a bill is not law.
+      Titles and citations checked on {guide.checkedOn}. This list shows where research starts. It is not a statement that a
+      provision applies to you or is current: the official text is retrieved and checked for every answer, and anything marked as a
+      bill is not law.
     </p>
   );
 }

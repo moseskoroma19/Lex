@@ -24,7 +24,7 @@ export default async function LawsIndexPage({ params }: { params: Promise<{ juri
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: `/jurisdictions/${j.id}`, label: j.name }, { label: "Laws" }]} />
           <h1 className="font-display text-4xl font-semibold">Laws of {j.name}</h1>
           <p className="mt-4 max-w-3xl text-lg">
-            The {j.guide.entries.length} laws LEX starts its research from. Open one to see what it covers, its status and amendments, and
+            The main laws research starts from. Open one to see what it covers, its status and amendments, and
             its official text.
           </p>
         </div>

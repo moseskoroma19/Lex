@@ -21,7 +21,7 @@ export const GHANA_DETAILS: Record<string, LawDetail> = {
       publisher: "Ghana Audit Service (audit.gov.gh)",
       url: "https://audit.gov.gh/files/publications/The_1992_Constitution_of_the_Republic_of_Ghana635603143.pdf",
       edition:
-        "The 1992 text as published by the Ghana Audit Service. LEX could not confirm that this copy shows the 1996 amendments (Act 527), so check amended articles against GhaLII.",
+        "The 1992 text as published by the Ghana Audit Service. It could not be confirmed that this copy shows the 1996 amendments (Act 527), so check amended articles against GhaLII.",
     },
     contentsSource: {
       publisher: "Ghana Audit Service (audit.gov.gh), Arrangement of Articles",

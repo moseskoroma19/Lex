@@ -133,7 +133,7 @@ export function AskPanel(props: Props) {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted">LEX checks official sources before answering. This usually takes one to three minutes.</p>
+          <p className="mt-3 text-xs text-muted">Official sources are checked before answering. This usually takes one to three minutes.</p>
         </div>
       )}
 

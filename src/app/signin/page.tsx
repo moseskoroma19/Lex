@@ -26,7 +26,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
 
         <PasswordForm mode="signin" callbackUrl={target} minLength={PASSWORD_MIN} />
         <p className="text-sm">
-          New to LEX?{" "}
+          New here?{" "}
           <Link href={callbackUrl ? `/signup?callbackUrl=${encodeURIComponent(target)}` : "/signup"} className="underline underline-offset-4">
             Create an account
           </Link>
