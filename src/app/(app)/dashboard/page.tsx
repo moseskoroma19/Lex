@@ -29,7 +29,6 @@ export default async function Dashboard() {
             {session.user.name ? `Welcome, ${session.user.name.split(" ")[0]}` : "Your legal matters"}
           </h1>
         </div>
-        <Link href="/ask" className="btn btn-primary">New question</Link>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
