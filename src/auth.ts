@@ -6,6 +6,7 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/lib/db";
+import { databaseUrlProblem } from "@/lib/db/errors";
 import { PASSWORD_MAX, dummyHash, normalizeEmail, verifyPassword } from "@/lib/password";
 
 const credentialsInput = z.object({
@@ -38,12 +39,15 @@ function providers(): NextAuthConfig["providers"] {
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth(() => ({
-  adapter: DrizzleAdapter(db(), {
-    usersTable: schema.users,
-    accountsTable: schema.accounts,
-    sessionsTable: schema.sessions,
-    verificationTokensTable: schema.verificationTokens,
-  }),
+  // Without a configured database, pages still render and sign-in shows a setup message instead of crashing.
+  adapter: databaseUrlProblem(process.env.DATABASE_URL)
+    ? undefined
+    : DrizzleAdapter(db(), {
+        usersTable: schema.users,
+        accountsTable: schema.accounts,
+        sessionsTable: schema.sessions,
+        verificationTokensTable: schema.verificationTokens,
+      }),
   providers: providers(),
   // Auth.js only supports password sign-in with JWT sessions: an encrypted, httpOnly cookie signed with AUTH_SECRET.
   session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 14 },
