@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { AnswerView } from "./AnswerView";
 import { CATEGORIES, LANGUAGES } from "@/lib/categories";
+import { saveLanguage } from "@/lib/language-pref";
 import type { StoredAssistantContent } from "@/lib/matters";
 import type { AssistantStreamEvent } from "@/app/api/assistant/route";
 
@@ -169,7 +170,7 @@ export function AskPanel(props: Props) {
             </label>
             <label className="text-sm">
               <span className="eyebrow mb-1 block">Language</span>
-              <select className="field" value={language} onChange={(e) => setLanguage(e.target.value)}>
+              <select className="field" value={language} onChange={(e) => { setLanguage(e.target.value); saveLanguage(e.target.value); }}>
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
                     {l.label}

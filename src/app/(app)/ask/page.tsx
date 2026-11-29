@@ -1,4 +1,5 @@
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { LANGUAGE_COOKIE, validLanguage } from "@/lib/language-pref";
 import { AskPanel } from "@/components/AskPanel";
 import { AreaInfo } from "@/components/AreaInfo";
 import { Disclaimer } from "@/components/Disclaimer";
@@ -37,7 +38,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
       <AskPanel
         jurisdictions={JURISDICTIONS.map((j) => ({ id: j.id, name: j.name, coverage: j.coverage }))}
         defaultJurisdictionId={chosen?.id ?? suggested?.id ?? DEFAULT_JURISDICTION_ID}
-        defaultLanguage="en"
+        defaultLanguage={validLanguage((await cookies()).get(LANGUAGE_COOKIE)?.value) ?? "en"}
         defaultCategory={defaultCategory}
         areaInfo={areaInfo}
       />
