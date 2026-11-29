@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { auth, enabledProviders, signIn } from "@/auth";
 import { SideNav } from "@/components/SideNav";
-import { Disclaimer } from "@/components/Disclaimer";
 import { PasswordForm } from "@/components/PasswordForm";
 import Link from "next/link";
 import { PASSWORD_MIN } from "@/lib/password";
@@ -113,7 +112,6 @@ export default async function SignInPage({
               </form>
             )}
           </div>
-          <Disclaimer compact />
         </div>
       </div>
     </>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { SideNav } from "@/components/SideNav";
-import { Disclaimer } from "@/components/Disclaimer";
 import { PasswordForm } from "@/components/PasswordForm";
 import { PASSWORD_MIN } from "@/lib/password";
 
@@ -46,7 +45,6 @@ export default async function SignUpPage({
               </Link>
             </p>
           </div>
-          <Disclaimer compact />
         </div>
       </div>
     </>
