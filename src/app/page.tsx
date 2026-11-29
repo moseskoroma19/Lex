@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
-import { Disclaimer } from "@/components/Disclaimer";
+import { PublicShell } from "@/components/PublicShell";
+import { LinkDropdown } from "@/components/LinkDropdown";
 import { CATEGORIES } from "@/lib/categories";
 import { JURISDICTIONS } from "@/lib/jurisdictions";
+
+const AREAS = CATEGORIES.filter((c) => c.id !== "other");
 
 const STRUCTURE = [
   "Summary of your situation",
@@ -18,15 +20,7 @@ const STRUCTURE = [
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <header className="flex items-center justify-between py-5">
-        <Logo />
-        <nav className="flex items-center gap-2">
-          <Link href="/signin" className="btn btn-ghost">Sign in</Link>
-          <Link href="/ask" className="btn btn-primary">Ask LEX</Link>
-        </nav>
-      </header>
-
+    <PublicShell>
       <section className="grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
         <div>
           <p className="eyebrow mb-4">Legal information for where you live</p>
@@ -68,28 +62,24 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="py-10">
-        <h2 className="font-display text-2xl font-semibold">Areas of law</h2>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {CATEGORIES.filter((c) => c.id !== "other").map((c) => (
-            <span key={c.id} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">{c.label}</span>
-          ))}
-        </div>
-        <h2 className="mt-10 font-display text-2xl font-semibold">Jurisdictions</h2>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {JURISDICTIONS.map((j) => (
-            <span key={j.id} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
-              {j.name}
-              {j.coverage === "beta" && <span className="ml-1 text-xs text-muted">beta</span>}
-            </span>
-          ))}
-        </div>
+      <section className="grid items-start gap-4 py-10 md:grid-cols-2">
+        <LinkDropdown
+          title="Areas of law"
+          summary={`${AREAS.length} areas. Pick one to see what it covers and the laws that apply.`}
+          items={AREAS.map((c) => ({ href: `/areas/${c.id}`, label: c.label }))}
+        />
+        <LinkDropdown
+          title="Jurisdictions"
+          summary={`${JURISDICTIONS.length} jurisdictions. Pick one to see what LEX covers there.`}
+          items={JURISDICTIONS.map((j) => ({
+            href: `/jurisdictions/${j.id}`,
+            label: j.name,
+            tag: j.coverage === "beta" ? "beta" : undefined,
+          }))}
+        />
       </section>
 
-      <footer className="space-y-4 border-t border-line py-8">
-        <Disclaimer />
-        <p className="text-xs text-muted">© {new Date().getFullYear()} LEX. Your questions are encrypted and never used to train AI models.</p>
-      </footer>
-    </div>
+    </PublicShell>
   );
 }
+

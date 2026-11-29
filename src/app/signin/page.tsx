@@ -19,10 +19,10 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <h1 className="font-display text-2xl font-semibold">Sign in to LEX</h1>
         <p className="text-sm text-muted">Your matters and documents are private to your account and encrypted at rest.</p>
 
-        {sent && <p className="rounded-lg bg-low-soft p-3 text-sm text-low">Check your email for a sign-in link.</p>}
+        {sent && <p className="rounded-lg border border-line bg-low-soft p-3 text-sm text-low">Check your email for a sign-in link.</p>}
 
         {providers.length === 0 && (
-          <p className="rounded-lg bg-med-soft p-3 text-sm text-med">
+          <p className="rounded-lg border border-line bg-med-soft p-3 text-sm text-med">
             No sign-in method is configured. Set AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET, or AUTH_RESEND_KEY, in the environment.
           </p>
         )}

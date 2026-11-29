@@ -1,47 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f3f6f7;
-  --surface: #ffffff;
-  --sunk: #eaf0f2;
-  --ink: #14212b;
-  --muted: #56687a;
-  --line: #d7e0e5;
-  --accent: #1e5b6b;
+  /* LEX theme: white text on black, everywhere. */
+  --bg: #000000;
+  --surface: #000000;
+  --sunk: #000000;
+  --ink: #ffffff;
+  --muted: #ffffff;
+  --line: #5c5c5c;
+  --accent: #ffffff;
   --accent-ink: #ffffff;
-  --accent-soft: #e1edf0;
-  --brass: #8a6a1f;
-  --brass-soft: #f5eedc;
-  --high: #b42318;
-  --high-soft: #fdecea;
-  --med: #a64b05;
-  --med-soft: #fef2e2;
-  --low: #25704a;
-  --low-soft: #e5f4eb;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d151b;
-    --surface: #141f27;
-    --sunk: #0f1a21;
-    --ink: #e4ebef;
-    --muted: #94a6b3;
-    --line: #24343f;
-    --accent: #74b6c6;
-    --accent-ink: #0b1a20;
-    --accent-soft: #183641;
-    --brass: #d4b46a;
-    --brass-soft: #2f2918;
-    --high: #f7837a;
-    --high-soft: #3a1c1b;
-    --med: #f2ae57;
-    --med-soft: #36270f;
-    --low: #6ccb96;
-    --low-soft: #16301f;
-    color-scheme: dark;
-  }
+  --accent-soft: #000000;
+  --brass: #ffffff;
+  --brass-soft: #000000;
+  --high: #ffffff;
+  --high-soft: #000000;
+  --med: #ffffff;
+  --med-soft: #000000;
+  --low: #ffffff;
+  --low-soft: #000000;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -106,8 +84,14 @@ body {
   cursor: not-allowed;
 }
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled) {
+  background: #1a1a1a;
 }
 .btn-ghost {
   border: 1px solid var(--line);
@@ -125,10 +109,24 @@ body {
   font-size: 0.95rem;
 }
 
+.field::placeholder {
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.lex-dropdown > summary::-webkit-details-marker {
+  display: none;
 }

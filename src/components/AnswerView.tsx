@@ -2,12 +2,12 @@ import type { VerifiedLegalAnswer, VerifiedReference } from "@/lib/legal-answer"
 import { categoryLabel } from "@/lib/categories";
 
 const LEVEL_STYLE: Record<string, string> = {
-  high: "bg-high-soft text-high",
-  medium: "bg-med-soft text-med",
-  low: "bg-low-soft text-low",
-  essential: "bg-high-soft text-high",
-  recommended: "bg-med-soft text-med",
-  optional: "bg-low-soft text-low",
+  high: "border border-line bg-high-soft text-high",
+  medium: "border border-line bg-med-soft text-med",
+  low: "border border-line bg-low-soft text-low",
+  essential: "border border-line bg-high-soft text-high",
+  recommended: "border border-line bg-med-soft text-med",
+  optional: "border border-line bg-low-soft text-low",
 };
 
 function Pill({ level, children }: { level: string; children: React.ReactNode }) {
@@ -37,7 +37,7 @@ function RefChips({ ids, refs }: { ids: string[]; refs: VerifiedReference[] }) {
           <a
             key={id}
             href={`#ref-${id}`}
-            className={`ml-1 rounded px-1.5 py-0.5 font-mono text-[0.7rem] ${r?.verified ? "bg-accent-soft text-accent" : "bg-med-soft text-med"}`}
+            className={`ml-1 rounded px-1.5 py-0.5 font-mono text-[0.7rem] ${r?.verified ? "bg-accent-soft text-accent" : "border border-line bg-med-soft text-med"}`}
           >
             {id}
           </a>
@@ -182,7 +182,7 @@ export function AnswerView({ answer }: { answer: VerifiedLegalAnswer }) {
           <ol className="space-y-2">
             {answer.next_steps.map((s, i) => (
               <li key={i} className="flex gap-3 text-sm">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-ink">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink text-xs font-semibold text-ink">
                   {i + 1}
                 </span>
                 <span>
@@ -212,13 +212,13 @@ export function AnswerView({ answer }: { answer: VerifiedLegalAnswer }) {
         <ul className="space-y-2.5">
           {verified.map((r) => (
             <li key={r.id} id={`ref-${r.id}`} className="text-sm">
-              <span className="mr-2 rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[0.7rem] text-accent">{r.id}</span>
+              <span className="mr-2 rounded border border-line bg-accent-soft px-1.5 py-0.5 font-mono text-[0.7rem] text-accent">{r.id}</span>
               <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline-offset-2 hover:underline">
                 {r.title}
               </a>
               {r.citation && <span className="text-muted"> · {r.citation}</span>}
               <div className="mt-0.5 flex flex-wrap items-center gap-2 pl-9 text-xs text-muted">
-                <span className="rounded bg-low-soft px-1.5 py-0.5 text-low">Verified source</span>
+                <span className="rounded border border-line bg-low-soft px-1.5 py-0.5 text-low">Verified source</span>
                 <span className={r.currency.status === "current" ? "" : "text-med"}>{CURRENCY_LABEL[r.currency.status]}</span>
                 {r.currency.note && <span>· {r.currency.note}</span>}
               </div>
