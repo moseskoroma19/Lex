@@ -37,8 +37,13 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
             {j.name}
             {j.coverage === "beta" && <BetaBadge />}
           </h1>
-          <p className="mt-3 text-muted">{LEGAL_SYSTEM[j.legalSystem]}</p>
-          {j.coverage === "beta" ? (
+          {j.legalSystem && <p className="mt-3 text-muted">{LEGAL_SYSTEM[j.legalSystem]}</p>}
+          {j.coverage === "general" ? (
+            <div role="note" className="mt-5 rounded-[10px] border border-white px-4 py-3 text-sm">
+              <strong>General guidance only.</strong> Detailed official sources for {j.name} are not loaded yet, so answers explain the
+              usual legal principles without citing specific laws. Confirm anything important with a qualified lawyer in {j.name}.
+            </div>
+          ) : j.coverage === "beta" ? (
             <div role="note" className="mt-5 rounded-[10px] border border-white px-4 py-3 text-sm">
               <strong>Beta coverage.</strong> Questions about {j.name} are answered from the official sources below, but those sources
               have not yet been reviewed by a qualified lawyer in this jurisdiction and there is no research guide for it yet. Treat
@@ -55,6 +60,7 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
           </div>
         </div>
 
+        {j.coverage !== "general" && (
         <section>
           <h2 className="font-display text-2xl font-semibold">What to know</h2>
           <p className="mt-3 max-w-3xl">{j.notes}</p>
@@ -71,13 +77,16 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
             </p>
           )}
         </section>
+        )}
 
         <section>
           <h2 className="font-display text-2xl font-semibold">Areas of law covered</h2>
           <p className="mt-2 text-sm text-muted">
             {j.guide
               ? `Each area lists the main ${j.name} laws.`
-              : `Every area is researched from the official ${j.name} sources below.`}
+              : j.coverage === "general"
+                ? `General guidance is available in every area.`
+                : `Every area is researched from the official ${j.name} sources below.`}
           </p>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {areas.map((c) => {
@@ -103,6 +112,7 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
           </section>
         )}
 
+        {j.sources.length > 0 && (
         <section>
           <h2 className="font-display text-2xl font-semibold">Official sources used</h2>
           <p className="mt-2 text-sm text-muted">
@@ -123,6 +133,7 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
             ))}
           </ul>
         </section>
+        )}
 
         <section>
           <h2 className="font-display text-2xl font-semibold">Where to get help</h2>

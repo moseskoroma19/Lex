@@ -13,7 +13,7 @@ export type ClientTurn = { role: "user"; text: string } | { role: "assistant"; c
 export interface JurisdictionOption {
   id: string;
   name: string;
-  coverage: "core" | "beta";
+  coverage: "core" | "beta" | "general";
 }
 
 interface Props {
@@ -180,10 +180,18 @@ export function AskPanel(props: Props) {
             </label>
           </div>
         )}
+        {!isFollowUp && props.jurisdictions.find((j) => j.id === jurisdictionId)?.coverage === "general" && (
+          <p role="note" className="rounded-[10px] border border-white px-4 py-3 text-sm">
+            <strong>General guidance only.</strong> Detailed official sources for{" "}
+            {props.jurisdictions.find((j) => j.id === jurisdictionId)?.name} are not loaded yet, so the answer will explain the usual legal
+            principles without citing specific laws.
+          </p>
+        )}
         {!isFollowUp && (
           <p id="ask-intro" className="text-muted">
-            Describe what happened in plain words. We research the official legislation and case law for your jurisdiction and explain
-            your rights, options, risks and next steps, with every source linked and checked.
+            {props.jurisdictions.find((j) => j.id === jurisdictionId)?.coverage === "general"
+              ? "Describe what happened in plain words. We explain your rights, options, risks and next steps in general terms."
+              : "Describe what happened in plain words. We research the official legislation and case law for your jurisdiction and explain your rights, options, risks and next steps, with every source linked and checked."}
           </p>
         )}
         <label className="block">

@@ -24,7 +24,7 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
   if (!c || c.id === "other") notFound();
 
   const withGuide = JURISDICTIONS.filter((j) => j.guide);
-  const without = JURISDICTIONS.filter((j) => !j.guide);
+  const without = JURISDICTIONS.filter((j) => !j.guide && j.coverage !== "general");
 
   return (
     <PublicShell>
@@ -61,7 +61,8 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
           <h2 className="font-display text-2xl font-semibold">Other jurisdictions</h2>
           <p className="max-w-3xl text-sm text-muted">
             There is no list of main laws for these yet. Questions about {c.label.toLowerCase()} are still answered by searching their
-            official sources, with every source linked.
+            official sources, with every source linked. For every other country, answers give general guidance until official sources are
+            added.
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {without.map((j) => (

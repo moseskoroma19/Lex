@@ -13,13 +13,16 @@
  * coverage:
  *   "core" - sources reviewed and the jurisdiction is tested end to end.
  *   "beta" - sources listed but not yet reviewed by a qualified lawyer.
+ *   "general" - every other country: no official sources loaded yet, so answers
+ *               are general guidance only and say so.
  */
 
 import type { ResearchGuide } from "./legal-guide";
 import { GHANA_GUIDE } from "./guides/ghana";
+import { COUNTRIES } from "./countries";
 
 export type LegalSystem = "common_law" | "civil_law" | "mixed";
-export type Coverage = "core" | "beta";
+export type Coverage = "core" | "beta" | "general";
 
 export interface OfficialSource {
   domain: string;
@@ -33,7 +36,8 @@ export interface Jurisdiction {
   country: string;
   /** ISO 3166-2 subdivision code, where the jurisdiction is sub-national */
   subdivision?: string;
-  legalSystem: LegalSystem;
+  /** Left out where it has not been checked */
+  legalSystem?: LegalSystem;
   coverage: Coverage;
   /** Sources that also apply, e.g. US federal law for a US state */
   inherits?: string[];
@@ -54,7 +58,7 @@ const US_FEDERAL_SOURCES: OfficialSource[] = [
   { domain: "law.cornell.edu", label: "Cornell LII (secondary)" },
 ];
 
-export const JURISDICTIONS: Jurisdiction[] = [
+const CURATED: Jurisdiction[] = [
   {
     id: "gh",
     name: "Ghana",
@@ -245,6 +249,33 @@ export const JURISDICTIONS: Jurisdiction[] = [
       "The Bharatiya Nyaya Sanhita 2023, Bharatiya Nagarik Suraksha Sanhita 2023 and Bharatiya Sakshya Adhiniyam 2023 replaced the IPC, CrPC and Evidence Act from 1 July 2024. Check which regime applies to the dates involved. State law may also apply.",
     helpPointer: "National Legal Services Authority (nalsa.gov.in), helpline 15100. In an emergency call 112.",
   },
+];
+
+/** UK has England & Wales and Scotland; US has federal law and two states. */
+const COVERED_BY_SUBDIVISIONS = new Set(["GB"]);
+
+/** A country with no official sources loaded yet. */
+function generalJurisdiction(code: string, name: string): Jurisdiction {
+  return {
+    id: code.toLowerCase(),
+    name,
+    country: code,
+    coverage: "general",
+    sources: [],
+    notes: `No official sources for ${name} are loaded yet, so answers are general guidance only.`,
+    helpPointer: `The national legal aid body, the bar association or law society, or a qualified lawyer in ${name}. In an emergency call the local emergency number.`,
+  };
+}
+
+const curatedCountries = new Set(CURATED.filter((j) => !j.subdivision).map((j) => j.country));
+const generated = COUNTRIES.filter(([code]) => !curatedCountries.has(code) && !COVERED_BY_SUBDIVISIONS.has(code)).map(([code, name]) =>
+  generalJurisdiction(code, name),
+);
+
+/** Ghana first (the default), then every other jurisdiction in alphabetical order. */
+export const JURISDICTIONS: Jurisdiction[] = [
+  ...CURATED.filter((j) => j.id === "gh"),
+  ...[...CURATED.filter((j) => j.id !== "gh"), ...generated].sort((a, b) => a.name.localeCompare(b.name)),
 ];
 
 const BY_ID = new Map(JURISDICTIONS.map((j) => [j.id, j]));
