@@ -27,11 +27,11 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-semibold">What's happening?</h1>
-        <p className="mt-2 text-muted">
-          Describe your situation in your own words. We will research the law for your jurisdiction and give you a structured answer
-          with verified sources.
-          {!chosen && suggested && <> Based on your location we've selected <strong>{suggested.name}</strong>; change it if that's wrong.</>}
-        </p>
+        {!chosen && suggested && (
+          <p className="mt-2 text-muted">
+            Based on your location we&apos;ve selected <strong>{suggested.name}</strong>; change it if that&apos;s wrong.
+          </p>
+        )}
       </div>
       <Disclaimer />
       <AskPanel

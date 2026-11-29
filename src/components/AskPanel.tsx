@@ -179,6 +179,12 @@ export function AskPanel(props: Props) {
             </label>
           </div>
         )}
+        {!isFollowUp && (
+          <p id="ask-intro" className="text-muted">
+            Describe what happened in plain words. We research the official legislation and case law for your jurisdiction and explain
+            your rights, options, risks and next steps, with every source linked and checked.
+          </p>
+        )}
         <label className="block">
           <span className="sr-only">Describe your situation</span>
           <textarea

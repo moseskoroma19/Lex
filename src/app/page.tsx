@@ -16,10 +16,6 @@ export default function Home() {
           <h1 className="font-display text-2xl leading-snug font-semibold sm:text-3xl">
             Understand your legal situation, with the law that actually applies to it.
           </h1>
-          <p className="mt-5 text-lg text-muted">
-            Describe what happened in plain words. We research the official legislation and case law for your
-            jurisdiction and explain your rights, options, risks and next steps, with every source linked and checked.
-          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/ask" className="btn btn-primary">Describe your situation</Link>
           </div>
