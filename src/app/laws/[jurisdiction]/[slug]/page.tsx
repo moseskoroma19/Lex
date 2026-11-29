@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs, PublicShell } from "@/components/PublicShell";
 import { categoryLabel } from "@/lib/categories";
 import { JURISDICTIONS, getJurisdiction } from "@/lib/jurisdictions";
-import { SOURCE_KIND_LABEL, STATUS_LABEL_PUBLIC, entryPublisherUrl, entrySlug, findEntry } from "@/lib/legal-guide";
+import { SOURCE_KIND_LABEL, amendmentsText, STATUS_LABEL_PUBLIC, entryPublisherUrl, entrySlug, findEntry } from "@/lib/legal-guide";
 
 export function generateStaticParams() {
   return JURISDICTIONS.flatMap((j) => (j.guide ? j.guide.entries.map((e) => ({ jurisdiction: j.id, slug: entrySlug(e) })) : []));
@@ -80,11 +80,15 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
             <div>
               <dt className="eyebrow">Amendments</dt>
               <dd className="mt-1">
-                {entry.amendedBy?.length
-                  ? entry.amendedBy.join(", ")
-                  : /amended/i.test(entry.citation)
-                    ? entry.citation.charAt(0).toUpperCase() + entry.citation.slice(1)
-                    : "None recorded by LEX. Check the official text for amendments."}
+                {entry.amendedBy?.length ? (
+                  <ul className="list-disc space-y-1 pl-4">
+                    {entry.amendedBy.map((a) => (
+                      <li key={a}>{a}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  amendmentsText(guide, entry)
+                )}
               </dd>
             </div>
             {entry.replacedBy && (

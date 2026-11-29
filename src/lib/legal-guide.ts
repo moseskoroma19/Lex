@@ -124,6 +124,17 @@ export interface ResearchGuide {
   publisherName?: string;
   entries: GuideEntry[];
   notes?: GuideNote[];
+  /**
+   * When entries without `amendedBy` were searched for amendments, and where.
+   * Lets law pages say "no amendments found as of <date>" rather than nothing.
+   */
+  amendmentCheck?: {
+    on: string;
+    /** Where amendments were looked for, in plain words */
+    sources: string;
+    /** Titles that could not be checked */
+    notChecked: string[];
+  };
   /** Detail for law pages, keyed by entrySlug() */
   details?: Record<string, LawDetail>;
 }
@@ -197,4 +208,20 @@ export function renderGuide(guide: ResearchGuide, category: string): string {
   return `Research guide for this area (checked ${guide.checkedOn}). These are leads for where to look, not sources. Never cite an item from this guide unless you retrieved its text in this conversation, and confirm from the retrieved text that the provision is current:
 
 ${[...groups, ...notes].join("\n\n")}`;
+}
+
+/** Plain-language amendments line for a law page. */
+export function amendmentsText(guide: ResearchGuide, e: GuideEntry): string {
+  if (e.amendedBy?.length) return e.amendedBy.join("; ");
+  if (e.kind === "treaty") return "Not tracked for treaties. Check the treaty body for protocols and Ghana's reservations.";
+  const check = guide.amendmentCheck;
+  if (check && !check.notChecked.includes(e.title)) {
+    return `No amendments found as of ${formatDate(check.on)} (searched ${check.sources}). Older amendments are sometimes missing from online records, so check the official text.`;
+  }
+  return "Not checked yet. Check the official text for amendments.";
+}
+
+function formatDate(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }

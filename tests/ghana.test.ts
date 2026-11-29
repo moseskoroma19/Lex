@@ -140,3 +140,25 @@ describe("Ghana law pages", () => {
     expect(d?.contents?.length).toBe(27);
   });
 });
+
+describe("Ghana amendment records", () => {
+  it("only lists real guide titles as not checked", () => {
+    const titles = new Set(GHANA_GUIDE.entries.map((e) => e.title));
+    for (const t of GHANA_GUIDE.amendmentCheck?.notChecked ?? []) expect(titles.has(t), t).toBe(true);
+  });
+
+  it("gives every law an amendments line", async () => {
+    const { amendmentsText } = await import("@/lib/legal-guide");
+    for (const e of GHANA_GUIDE.entries) expect(amendmentsText(GHANA_GUIDE, e).length, e.title).toBeGreaterThan(5);
+    const dv = GHANA_GUIDE.entries.find((e) => e.title === "Domestic Violence Act, 2007")!;
+    expect(amendmentsText(GHANA_GUIDE, dv)).toMatch(/^No amendments found as of 29 November 2026/);
+  });
+
+  it("marks laws repealed in 2026", () => {
+    const gipc = GHANA_GUIDE.entries.find((e) => e.citation === "Act 865")!;
+    expect(gipc.status).toBe("repealed");
+    expect(gipc.replacedBy).toMatch(/Act 1173/);
+    const rtr = GHANA_GUIDE.entries.find((e) => e.citation === "L.I. 2180")!;
+    expect(rtr.status).toBe("repealed");
+  });
+});
