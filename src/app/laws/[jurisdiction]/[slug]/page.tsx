@@ -134,7 +134,7 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
           <h2 className="font-display text-2xl font-semibold">Official text</h2>
           {detail?.pdf && (
             <div className="space-y-3">
-              <div className="overflow-hidden rounded-[10px] border border-line bg-white">
+              <div className="hidden overflow-hidden rounded-[10px] border border-line bg-white md:block">
                 <iframe
                   src={`${detail.pdf.url}#view=FitH`}
                   title={`${entry.title}, official PDF`}
@@ -151,8 +151,9 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
                 </a>
               </div>
               <p className="text-xs text-muted">
-                Shown from {detail.pdf.publisher}. {detail.pdf.edition} If the PDF does not appear above, your browser may not show PDFs
-                inside a page: use Open PDF instead.
+                From {detail.pdf.publisher}. {detail.pdf.edition}{" "}
+                <span className="hidden md:inline">If the PDF does not appear above, your browser may not show PDFs inside a page: use Open PDF instead.</span>
+                <span className="md:hidden">On a phone the PDF opens full screen in your browser&apos;s PDF viewer.</span>
               </p>
             </div>
           )}
