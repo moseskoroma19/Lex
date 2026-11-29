@@ -92,6 +92,9 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
               );
             })}
           </ul>
+          {j.guide && (
+            <Link href={`/laws/${j.id}`} className="btn btn-ghost mt-4">All {j.guide.entries.length} {j.name} laws</Link>
+          )}
         </section>
 
         {j.guide && (

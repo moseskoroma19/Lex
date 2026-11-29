@@ -1,4 +1,5 @@
 import type { ResearchGuide } from "../legal-guide";
+import { GHANA_DETAILS } from "./ghana-details";
 
 /**
  * Ghana research guide.
@@ -19,6 +20,8 @@ import type { ResearchGuide } from "../legal-guide";
 export const GHANA_GUIDE: ResearchGuide = {
   checkedOn: "2026-11-29",
   publisherBase: "https://ghalii.org",
+  publisherName: "GhaLII",
+  details: GHANA_DETAILS,
   entries: [
     // ── Applies to every area ───────────────────────────────────────────
     {

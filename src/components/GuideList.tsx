@@ -1,7 +1,8 @@
-import { SOURCE_KIND_LABEL, SOURCE_KIND_ORDER, STATUS_LABEL_PUBLIC, type GuideEntry, type GuideNote, type ResearchGuide } from "@/lib/legal-guide";
+import Link from "next/link";
+import { entrySlug, SOURCE_KIND_LABEL, SOURCE_KIND_ORDER, STATUS_LABEL_PUBLIC, type GuideEntry, type GuideNote, type ResearchGuide } from "@/lib/legal-guide";
 
-/** Shows research-guide entries grouped by type of source, with their status. */
-export function GuideList({ guide, entries }: { guide: ResearchGuide; entries: GuideEntry[] }) {
+/** Shows research-guide entries, each linking to its own page in LEX, grouped by type of source, with their status. */
+export function GuideList({ jurisdictionId, entries }: { jurisdictionId: string; entries: GuideEntry[] }) {
   return (
     <div className="space-y-6">
       {SOURCE_KIND_ORDER.map((kind) => {
@@ -15,13 +16,9 @@ export function GuideList({ guide, entries }: { guide: ResearchGuide; entries: G
                 <li key={`${e.title}-${e.citation}`} className="p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <p className="font-semibold">
-                      {e.path && guide.publisherBase ? (
-                        <a href={`${guide.publisherBase}${e.path}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                          {e.title}
-                        </a>
-                      ) : (
-                        e.title
-                      )}
+                      <Link href={`/laws/${jurisdictionId}/${entrySlug(e)}`} className="underline underline-offset-4">
+                        {e.title}
+                      </Link>
                       <span className="ml-2 font-mono text-xs font-normal">{e.citation}</span>
                     </p>
                     <span className={`rounded-full border px-2 py-0.5 text-xs ${e.status === "repealed" || e.status === "bill" ? "border-white" : "border-line"}`}>

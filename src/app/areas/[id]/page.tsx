@@ -53,7 +53,7 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
                   {entries.length} {entries.length === 1 ? "law" : "laws"} LEX starts from for {c.label.toLowerCase()} in {j.name}.
                 </p>
               </div>
-              <GuideList guide={guide} entries={entries} />
+              <GuideList jurisdictionId={j.id} entries={entries} />
               <GuideNotes notes={notes} />
               <GuideCaveat guide={guide} />
             </section>

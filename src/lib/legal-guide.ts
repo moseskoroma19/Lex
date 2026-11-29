@@ -88,13 +88,64 @@ export interface GuideNote {
   categories?: CategoryId[];
 }
 
+/** A document LEX links to or shows, with who published it. */
+export interface LawSource {
+  /** Who published this copy, e.g. "Ghana Audit Service" */
+  publisher: string;
+  url: string;
+}
+
+/**
+ * Extra detail for a law's page in LEX, gathered from a named source.
+ *
+ * Everything here must be copied from the source it names, on `checkedOn`.
+ * Never fill a field from memory. LEX links to official PDFs rather than
+ * re-hosting them, because publishers' licences differ (GhaLII content is
+ * CC BY-NC 4.0 and its terms forbid scraping and bulk download).
+ */
+export interface LawDetail {
+  checkedOn: string;
+  /** Official PDF, shown in LEX's viewer and opened from the publisher for download */
+  pdf?: LawSource & {
+    /** Which version this copy is, and anything a reader should know about it */
+    edition: string;
+  };
+  /** Parts or chapters, with headings exactly as printed in `contentsSource` */
+  contents?: string[];
+  contentsSource?: LawSource;
+}
+
 export interface ResearchGuide {
   /** ISO date the entries were last checked */
   checkedOn: string;
   /** Base URL that `path` values are relative to */
   publisherBase?: string;
+  /** Publisher's name for links, e.g. "GhaLII" */
+  publisherName?: string;
   entries: GuideEntry[];
   notes?: GuideNote[];
+  /** Detail for law pages, keyed by entrySlug() */
+  details?: Record<string, LawDetail>;
+}
+
+/** URL-safe id for a guide entry, from its title, e.g. "labour-act-2003". */
+export function entrySlug(e: Pick<GuideEntry, "title">): string {
+  return e.title
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function findEntry(guide: ResearchGuide, slug: string): GuideEntry | undefined {
+  return guide.entries.find((e) => entrySlug(e) === slug);
+}
+
+/** The publisher's page for an entry (e.g. on GhaLII), when one was recorded. */
+export function entryPublisherUrl(guide: ResearchGuide, e: GuideEntry): string | undefined {
+  return e.path && guide.publisherBase ? `${guide.publisherBase}${e.path}` : undefined;
 }
 
 const STATUS_LABEL: Record<GuideStatus, string> = {

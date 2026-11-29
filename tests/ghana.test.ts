@@ -109,3 +109,34 @@ describe("Ghana research guide", () => {
     expect(ref.verified).toBe(false);
   });
 });
+
+describe("Ghana law pages", () => {
+  it("gives every law a unique page slug", async () => {
+    const { entrySlug } = await import("@/lib/legal-guide");
+    const slugs = GHANA_GUIDE.entries.map(entrySlug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it("only has detail for laws in the guide, with sourced PDFs and contents", async () => {
+    const { findEntry } = await import("@/lib/legal-guide");
+    for (const [slug, d] of Object.entries(GHANA_GUIDE.details ?? {})) {
+      expect(findEntry(GHANA_GUIDE, slug), slug).toBeDefined();
+      expect(d.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (d.pdf) {
+        // GhaLII forbids bulk download and is CC BY-NC: PDFs come from official government sites.
+        expect(new URL(d.pdf.url).hostname.endsWith(".gov.gh"), slug).toBe(true);
+        expect(d.pdf.edition.length).toBeGreaterThan(10);
+      }
+      if (d.contents?.length) expect(d.contentsSource, slug).toBeDefined();
+    }
+  });
+
+  it("has a page for the Constitution with its official PDF", async () => {
+    const { findEntry } = await import("@/lib/legal-guide");
+    const d = GHANA_GUIDE.details?.["constitution-of-the-republic-of-ghana-1992"];
+    expect(findEntry(GHANA_GUIDE, "constitution-of-the-republic-of-ghana-1992")?.kind).toBe("constitution");
+    expect(d?.pdf?.url).toMatch(/^https:\/\/audit\.gov\.gh\//);
+    expect(d?.contents?.length).toBe(27);
+  });
+});
