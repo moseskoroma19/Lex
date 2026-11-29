@@ -44,12 +44,20 @@ export function AskPanel(props: Props) {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ stage: string; detail?: string }[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [hint, setHint] = useState<string | null>(null);
+  const questionRef = useRef<HTMLTextAreaElement>(null);
   const matterIdRef = useRef<string | undefined>(props.matterId);
   const isFollowUp = !!props.matterId || turns.length > 0;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (busy || question.trim().length < 10) return;
+    if (busy) return;
+    if (question.trim().length < 10) {
+      setHint(question.trim() ? "Add a little more detail so the answer fits your situation." : "Describe your problem first, in a sentence or two.");
+      questionRef.current?.focus();
+      return;
+    }
+    setHint(null);
     setBusy(true);
     setError(null);
     setProgress([]);
@@ -204,14 +212,23 @@ export function AskPanel(props: Props) {
                 : "Describe what happened, who is involved, any dates or deadlines, and what you want to achieve. Leave out names and account numbers."
             }
             value={question}
-            onChange={(e) => setQuestion(e.target.value)}
+            ref={questionRef}
+            aria-describedby={hint ? "ask-hint" : undefined}
+            onChange={(e) => {
+              setQuestion(e.target.value);
+              if (hint) setHint(null);
+            }}
             maxLength={8000}
             disabled={busy}
           />
         </label>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-muted">Your question is encrypted and stored in your private dashboard.</p>
-          <button type="submit" className="btn btn-primary" disabled={busy || question.trim().length < 10}>
+          {hint ? (
+            <p id="ask-hint" role="alert" className="text-sm font-semibold">{hint}</p>
+          ) : (
+            <p className="text-xs text-muted">Your question is encrypted and stored in your private dashboard.</p>
+          )}
+          <button type="submit" className="btn btn-primary" disabled={busy}>
             {busy ? "Working…" : isFollowUp ? "Ask follow-up" : "Get guidance"}
           </button>
         </div>
