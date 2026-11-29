@@ -1,10 +1,12 @@
 import { headers } from "next/headers";
 import { AskPanel } from "@/components/AskPanel";
+import { AreaInfo } from "@/components/AreaInfo";
 import { Disclaimer } from "@/components/Disclaimer";
 import { DEFAULT_JURISDICTION_ID, JURISDICTIONS, getJurisdiction, suggestJurisdiction } from "@/lib/jurisdictions";
 import { CATEGORY_IDS } from "@/lib/categories";
+import type { ReactNode } from "react";
 
-export const metadata = { title: "Ask LEX" };
+export const metadata = { title: "Describe your problem" };
 
 export default async function AskPage({ searchParams }: { searchParams: Promise<{ category?: string; jurisdiction?: string }> }) {
   const h = await headers();
@@ -12,6 +14,14 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   const { category, jurisdiction } = await searchParams;
   const chosen = jurisdiction ? getJurisdiction(jurisdiction) : undefined;
   const defaultCategory = CATEGORY_IDS.includes(category as never) ? category : "other";
+
+  // Details for every jurisdiction and area, so the page can show them as soon as both are picked.
+  const areaInfo: Record<string, ReactNode> = {};
+  for (const j of JURISDICTIONS) {
+    for (const c of CATEGORY_IDS) {
+      if (c !== "other") areaInfo[`${j.id}:${c}`] = <AreaInfo jurisdiction={j} categoryId={c} />;
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -29,6 +39,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
         defaultJurisdictionId={chosen?.id ?? suggested?.id ?? DEFAULT_JURISDICTION_ID}
         defaultLanguage="en"
         defaultCategory={defaultCategory}
+        areaInfo={areaInfo}
       />
     </div>
   );

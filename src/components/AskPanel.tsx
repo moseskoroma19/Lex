@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { AnswerView } from "./AnswerView";
 import { CATEGORIES, LANGUAGES } from "@/lib/categories";
 import type { StoredAssistantContent } from "@/lib/matters";
@@ -22,6 +22,8 @@ interface Props {
   defaultCategory?: string;
   matterId?: string;
   initialTurns?: ClientTurn[];
+  /** Server-rendered area details, keyed "jurisdictionId:categoryId", shown once an area is picked */
+  areaInfo?: Record<string, ReactNode>;
 }
 
 const STAGE_TEXT: Record<string, string> = {
@@ -166,7 +168,7 @@ export function AskPanel(props: Props) {
               </select>
             </label>
             <label className="text-sm">
-              <span className="eyebrow mb-1 block">Answer language</span>
+              <span className="eyebrow mb-1 block">Language</span>
               <select className="field" value={language} onChange={(e) => setLanguage(e.target.value)}>
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
@@ -199,6 +201,12 @@ export function AskPanel(props: Props) {
           </button>
         </div>
       </form>
+
+      {!isFollowUp && props.areaInfo?.[`${jurisdictionId}:${category}`] && (
+        <div className="card p-5" aria-live="polite">
+          {props.areaInfo[`${jurisdictionId}:${category}`]}
+        </div>
+      )}
     </div>
   );
 }
