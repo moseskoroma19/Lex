@@ -182,7 +182,7 @@ export default async function LawPage({ params }: { params: Promise<{ jurisdicti
             <p className="mt-1 text-sm text-muted">Describe your situation and LEX will check the current official text for you.</p>
           </div>
           <Link href={`/ask?category=${askCategory}&jurisdiction=${j.id}`} className="btn btn-primary">
-            Ask LEX
+            Describe your problem
           </Link>
         </section>
       </main>

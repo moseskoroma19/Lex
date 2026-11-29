@@ -51,7 +51,7 @@ export default async function JurisdictionPage({ params }: { params: Promise<{ i
             </p>
           )}
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/ask?jurisdiction=${j.id}`} className="btn btn-primary">Ask LEX about {j.name}</Link>
+            <Link href={`/ask?jurisdiction=${j.id}`} className="btn btn-primary">Describe your problem in {j.name}</Link>
           </div>
         </div>
 

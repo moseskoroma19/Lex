@@ -34,7 +34,7 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
           <h1 className="font-display text-4xl font-semibold">{c.label}</h1>
           <p className="mt-4 max-w-3xl text-lg">{c.description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/ask?category=${c.id}`} className="btn btn-primary">Ask LEX about {c.label.toLowerCase()}</Link>
+            <Link href={`/ask?category=${c.id}`} className="btn btn-primary">Describe your {c.label.toLowerCase()} problem</Link>
           </div>
         </div>
 

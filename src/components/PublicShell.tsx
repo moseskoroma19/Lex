@@ -10,7 +10,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         <Logo />
         <nav className="flex items-center gap-2">
           <Link href="/signin" className="btn btn-ghost">Sign in</Link>
-          <Link href="/ask" className="btn btn-primary">Ask LEX</Link>
+          <Link href="/ask" className="btn btn-primary">Describe your problem</Link>
         </nav>
       </header>
       {children}

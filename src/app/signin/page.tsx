@@ -2,13 +2,16 @@ import { redirect } from "next/navigation";
 import { auth, enabledProviders, signIn } from "@/auth";
 import { Logo } from "@/components/Logo";
 import { Disclaimer } from "@/components/Disclaimer";
+import { PasswordForm } from "@/components/PasswordForm";
+import Link from "next/link";
+import { PASSWORD_MIN } from "@/lib/password";
 
 export const metadata = { title: "Sign in" };
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ sent?: string; callbackUrl?: string }> }) {
   const { sent, callbackUrl } = await searchParams;
   const session = await auth();
-  const target = callbackUrl?.startsWith("/") ? callbackUrl : "/dashboard";
+  const target = callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//") ? callbackUrl : "/dashboard";
   if (session?.user) redirect(target);
   const providers = enabledProviders();
 
@@ -21,10 +24,20 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
 
         {sent && <p className="rounded-lg border border-line bg-low-soft p-3 text-sm text-low">Check your email for a sign-in link.</p>}
 
-        {providers.length === 0 && (
-          <p className="rounded-lg border border-line bg-med-soft p-3 text-sm text-med">
-            No sign-in method is configured. Set AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET, or AUTH_RESEND_KEY, in the environment.
-          </p>
+        <PasswordForm mode="signin" callbackUrl={target} minLength={PASSWORD_MIN} />
+        <p className="text-sm">
+          New to LEX?{" "}
+          <Link href={callbackUrl ? `/signup?callbackUrl=${encodeURIComponent(target)}` : "/signup"} className="underline underline-offset-4">
+            Create an account
+          </Link>
+        </p>
+
+        {providers.length > 0 && (
+          <div className="flex items-center gap-3 text-xs text-muted" aria-hidden>
+            <span className="h-px flex-1 bg-line" />
+            or
+            <span className="h-px flex-1 bg-line" />
+          </div>
         )}
 
         {providers.some((p) => p.id === "google") && (
@@ -50,7 +63,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
               <span className="eyebrow mb-1 block">Email</span>
               <input name="email" type="email" required autoComplete="email" className="field" placeholder="you@example.com" />
             </label>
-            <button className="btn btn-primary w-full">Email me a sign-in link</button>
+            <button className="btn btn-ghost w-full">Email me a sign-in link</button>
           </form>
         )}
       </div>
