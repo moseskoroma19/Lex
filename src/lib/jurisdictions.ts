@@ -64,7 +64,8 @@ export const JURISDICTIONS: Jurisdiction[] = [
     sources: [
       { domain: "ghalii.org", label: "GhaLII (legislation and judgments)" },
       { domain: "judicial.gov.gh", label: "Judicial Service of Ghana" },
-      { domain: "parliament.gh", label: "Parliament of Ghana (bills and Acts)" },
+      { domain: "parliament.gh", label: "Parliament of Ghana, incl. library.parliament.gh and ir.parliament.gh (bills, Acts, committee reports)" },
+      { domain: "gpclonline.com", label: "Ghana Publishing Company (government printer: Gazette and official Acts)" },
       { domain: "gra.gov.gh", label: "Ghana Revenue Authority" },
       { domain: "lc.gov.gh", label: "Lands Commission" },
       { domain: "orc.gov.gh", label: "Office of the Registrar of Companies" },

@@ -4,11 +4,12 @@ import type { CategoryId } from "./categories";
  * Research guides.
  *
  * A research guide lists the statutes and instruments that usually govern
- * each area of law in a jurisdiction. It tells the assistant where to start
- * looking. It is NOT a source: nothing in a guide can be cited. The assistant
- * still has to retrieve the provision from an approved official source in
- * that answer, and lib/verify.ts still marks anything it did not retrieve as
- * unverified.
+ * each area of law in a jurisdiction, organised by type of source, plus
+ * notes on case law, customary law, local by-laws and treaties. It tells the
+ * assistant where to start looking. It is NOT a source: nothing in a guide
+ * can be cited. The assistant still has to retrieve the provision from an
+ * approved official source in that answer, and lib/verify.ts still marks
+ * anything it did not retrieve as unverified.
  *
  * Entries were checked for their title, number and year against the
  * jurisdiction's official or authoritative publisher on `checkedOn`. That
@@ -28,16 +29,49 @@ export type GuideStatus =
   /** A bill, not law. Listed so the assistant does not present it as law. */
   | "bill";
 
+/** Type of written source, in order of authority. */
+export type SourceKind =
+  | "constitution"
+  /** Acts of Parliament */
+  | "act"
+  /** Laws and decrees of earlier regimes still in force (e.g. PNDCL, NRCD, CAP) */
+  | "historical"
+  /** Legislative Instruments: regulations made under an Act */
+  | "li"
+  /** Constitutional Instruments: mostly rules of court */
+  | "ci"
+  /** International and regional treaties */
+  | "treaty"
+  /** Bills before Parliament: not law */
+  | "bill";
+
+export const SOURCE_KIND_ORDER: SourceKind[] = ["constitution", "act", "historical", "li", "ci", "treaty", "bill"];
+
+export const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
+  constitution: "Constitution",
+  act: "Acts of Parliament",
+  historical: "PNDC laws and earlier decrees still in force",
+  li: "Legislative Instruments (L.I.)",
+  ci: "Constitutional Instruments (C.I.)",
+  treaty: "International treaties",
+  bill: "Bills (not law)",
+};
+
 export interface GuideEntry {
   /** Short title as published, e.g. "Labour Act, 2003" */
   title: string;
   /** Official citation, e.g. "Act 651", "PNDCL 111", "L.I. 1833" */
   citation: string;
+  kind: SourceKind;
   /** Areas of law this entry is relevant to. "all" means always include. */
   categories: (CategoryId | "all")[];
   status: GuideStatus;
   /** What it covers and what to watch out for. Plain language, no section numbers from memory. */
   note: string;
+  /** Known amending instruments, by citation. Not exhaustive. */
+  amendedBy?: string[];
+  /** The instrument that replaced this one, for repealed entries. */
+  replacedBy?: string;
   /**
    * Path on the jurisdiction's primary legal publisher (for Ghana, GhaLII),
    * recorded only where it was seen on that publisher when the guide was
@@ -46,12 +80,21 @@ export interface GuideEntry {
   path?: string;
 }
 
+/** Guidance on sources that are not single instruments: case law, customary law, by-laws. */
+export interface GuideNote {
+  heading: string;
+  text: string;
+  /** Limit to these categories; omit to show for every category. */
+  categories?: CategoryId[];
+}
+
 export interface ResearchGuide {
   /** ISO date the entries were last checked */
   checkedOn: string;
   /** Base URL that `path` values are relative to */
   publisherBase?: string;
   entries: GuideEntry[];
+  notes?: GuideNote[];
 }
 
 const STATUS_LABEL: Record<GuideStatus, string> = {
@@ -62,17 +105,31 @@ const STATUS_LABEL: Record<GuideStatus, string> = {
   bill: "BILL, not law",
 };
 
-export function guideEntriesFor(guide: ResearchGuide, category: string): GuideEntry[] {
-  const all = category === "other";
-  return guide.entries.filter((e) => all || e.categories.includes("all") || e.categories.includes(category as CategoryId));
+function applies(categories: readonly string[] | undefined, category: string): boolean {
+  return category === "other" || !categories || categories.includes("all") || categories.includes(category);
 }
 
-/** Renders the guide for the prompt. Kept as plain text so it caches well per category. */
+export function guideEntriesFor(guide: ResearchGuide, category: string): GuideEntry[] {
+  return guide.entries.filter((e) => applies(e.categories, category));
+}
+
+function renderEntry(guide: ResearchGuide, e: GuideEntry): string {
+  const extra: string[] = [];
+  if (e.amendedBy?.length) extra.push(`Amended by ${e.amendedBy.join(", ")}.`);
+  if (e.replacedBy) extra.push(`Replaced by ${e.replacedBy}.`);
+  const where = e.path && guide.publisherBase ? ` [${guide.publisherBase}${e.path}]` : "";
+  return `- ${e.title} (${e.citation}), ${STATUS_LABEL[e.status]}: ${e.note}${extra.length ? ` ${extra.join(" ")}` : ""}${where}`;
+}
+
+/** Renders the guide for the prompt, grouped by type of source. */
 export function renderGuide(guide: ResearchGuide, category: string): string {
-  const lines = guideEntriesFor(guide, category).map((e) => {
-    const where = e.path && guide.publisherBase ? ` [${guide.publisherBase}${e.path}]` : "";
-    return `- ${e.title} (${e.citation}), ${STATUS_LABEL[e.status]}: ${e.note}${where}`;
-  });
-  return `Research guide for this area (checked ${guide.checkedOn}). These are leads for where to look, not sources. Never cite an item from this list unless you retrieved its text in this conversation, and confirm from the retrieved text that the provision is current:
-${lines.join("\n")}`;
+  const entries = guideEntriesFor(guide, category);
+  const groups = SOURCE_KIND_ORDER.map((kind) => {
+    const items = entries.filter((e) => e.kind === kind);
+    return items.length ? `${SOURCE_KIND_LABEL[kind]}:\n${items.map((e) => renderEntry(guide, e)).join("\n")}` : "";
+  }).filter(Boolean);
+  const notes = (guide.notes ?? []).filter((n) => applies(n.categories, category)).map((n) => `${n.heading}: ${n.text}`);
+  return `Research guide for this area (checked ${guide.checkedOn}). These are leads for where to look, not sources. Never cite an item from this guide unless you retrieved its text in this conversation, and confirm from the retrieved text that the provision is current:
+
+${[...groups, ...notes].join("\n\n")}`;
 }

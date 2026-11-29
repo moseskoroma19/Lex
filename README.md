@@ -49,7 +49,9 @@ src/
     prompt.ts                 System prompt and jurisdiction context
     jurisdictions.ts          Jurisdiction registry (add countries here; Ghana is the default)
     legal-guide.ts            Research guide types and prompt rendering
-    guides/ghana.ts           Ghana research guide across all legal categories
+    guides/ghana.ts           Ghana research guide: ~86 instruments grouped by source type (Constitution, Acts,
+                              PNDC laws and decrees, L.I., C.I., treaties, bills) plus notes on court judgments,
+                              customary law, District Assembly by-laws, and amendments and repeals
     legal-answer.ts           Answer schema (Zod -> JSON schema)
     verify.ts                 Citation verification
     crypto.ts                 Encryption at rest
