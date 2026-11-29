@@ -16,7 +16,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       {children}
       <footer className="space-y-4 border-t border-line py-8">
         <Disclaimer />
-        <p className="text-xs text-muted">© {new Date().getFullYear()} LEX. Your questions are encrypted and never used to train AI models.</p>
+        <p className="text-xs text-muted">© {new Date().getFullYear()} LEX. Your questions are encrypted, never used to train AI models, and never sold or shared with third parties for their own use.</p>
       </footer>
     </div>
   );

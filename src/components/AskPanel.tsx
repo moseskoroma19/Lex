@@ -143,7 +143,7 @@ export function AskPanel(props: Props) {
         </div>
       )}
 
-      <form onSubmit={submit} className="card space-y-3 p-4">
+      <form onSubmit={submit} className="space-y-3">
         {!isFollowUp && (
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="text-sm">
@@ -203,7 +203,7 @@ export function AskPanel(props: Props) {
       </form>
 
       {!isFollowUp && props.areaInfo?.[`${jurisdictionId}:${category}`] && (
-        <div className="card p-5" aria-live="polite">
+        <div className="border-t border-line pt-6" aria-live="polite">
           {props.areaInfo[`${jurisdictionId}:${category}`]}
         </div>
       )}
