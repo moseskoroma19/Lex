@@ -1,37 +1,29 @@
 import Link from "next/link";
 import { entrySlug, SOURCE_KIND_LABEL, SOURCE_KIND_ORDER, STATUS_LABEL_PUBLIC, type GuideEntry, type GuideNote, type ResearchGuide } from "@/lib/legal-guide";
 
-/** Shows research-guide entries, each linking to its own page in LEX, grouped by type of source, with their status. */
+/**
+ * Shows research-guide entries as small title-only buttons, grouped by type of source.
+ * Each opens the law's own page in LEX, where its description, status and official text are.
+ * Repealed laws and bills keep a short tag so they are never mistaken for current law.
+ */
 export function GuideList({ jurisdictionId, entries }: { jurisdictionId: string; entries: GuideEntry[] }) {
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {SOURCE_KIND_ORDER.map((kind) => {
         const items = entries.filter((e) => e.kind === kind);
         if (!items.length) return null;
         return (
           <div key={kind}>
             <h4 className="eyebrow mb-2">{SOURCE_KIND_LABEL[kind]}</h4>
-            <ul className="divide-y divide-line rounded-[10px] border border-line">
+            <ul className="flex flex-wrap gap-2">
               {items.map((e) => (
-                <li key={`${e.title}-${e.citation}`} className="p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p className="font-semibold">
-                      <Link href={`/laws/${jurisdictionId}/${entrySlug(e)}`} className="underline underline-offset-4">
-                        {e.title}
-                      </Link>
-                      <span className="ml-2 font-mono text-xs font-normal">{e.citation}</span>
-                    </p>
-                    <span className={`rounded-full border px-2 py-0.5 text-xs ${e.status === "repealed" || e.status === "bill" ? "border-white" : "border-line"}`}>
-                      {STATUS_LABEL_PUBLIC[e.status]}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-muted">{e.note}</p>
-                  {(e.amendedBy?.length || e.replacedBy) && (
-                    <p className="mt-1 text-xs text-muted">
-                      {e.amendedBy?.length ? `Amended by ${e.amendedBy.join(", ")}. ` : ""}
-                      {e.replacedBy ? `Replaced by ${e.replacedBy}.` : ""}
-                    </p>
-                  )}
+                <li key={`${e.title}-${e.citation}`}>
+                  <Link href={`/laws/${jurisdictionId}/${entrySlug(e)}`} className="btn btn-ghost px-3 py-1.5 text-sm">
+                    {e.title}
+                    {(e.status === "repealed" || e.status === "bill") && (
+                      <span className="rounded-full border border-white px-1.5 text-[0.65rem] uppercase">{STATUS_LABEL_PUBLIC[e.status].split(",")[0]}</span>
+                    )}
+                  </Link>
                 </li>
               ))}
             </ul>
