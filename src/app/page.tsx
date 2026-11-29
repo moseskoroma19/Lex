@@ -1,3 +1,4 @@
+import { FeatureButtons } from "@/components/FeatureButtons";
 import Link from "next/link";
 import { PublicShell } from "@/components/PublicShell";
 import { LinkDropdown } from "@/components/LinkDropdown";
@@ -49,17 +50,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how" className="grid gap-4 py-10 md:grid-cols-3">
-        {[
-          ["Jurisdiction first", "Pick your country or state, or let LEX suggest it from your location. Answers use that jurisdiction's law, and flag where another might apply."],
-          ["No invented citations", "LEX can only cite pages it retrieved from approved official sources while answering. Anything it cannot match is clearly marked as unverified."],
-          ["Honest about uncertainty", "Every answer lists its assumptions, what it is unsure about, and whether you should speak to a lawyer, with urgent deadlines up front."],
-        ].map(([t, d]) => (
-          <div key={t} className="card p-5">
-            <h2 className="font-display text-lg font-semibold">{t}</h2>
-            <p className="mt-2 text-sm text-muted">{d}</p>
-          </div>
-        ))}
+      <section id="how" className="py-6">
+        <FeatureButtons
+          features={[
+            { title: "Jurisdiction first", description: "Pick your country or state, or let LEX suggest it from your location. Answers use that jurisdiction's law, and flag where another might apply." },
+            { title: "No invented citations", description: "LEX can only cite pages it retrieved from approved official sources while answering. Anything it cannot match is clearly marked as unverified." },
+            { title: "Honest about uncertainty", description: "Every answer lists its assumptions, what it is unsure about, and whether you should speak to a lawyer, with urgent deadlines up front." },
+          ]}
+        />
       </section>
 
       <section className="grid items-start gap-4 py-10 md:grid-cols-2">
