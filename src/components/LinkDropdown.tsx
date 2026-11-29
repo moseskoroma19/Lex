@@ -15,7 +15,7 @@ export interface DropdownItem {
 export function LinkDropdown({ title, items }: { title: string; items: DropdownItem[] }) {
   return (
     <details className="lex-dropdown group relative w-full sm:w-60">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-line px-3 py-2 text-sm font-medium hover:border-white">
+      <summary className="btn-white flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-semibold">
         {title}
         <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />

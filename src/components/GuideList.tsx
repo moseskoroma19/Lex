@@ -21,7 +21,7 @@ export function GuideList({ jurisdictionId, entries }: { jurisdictionId: string;
                   <Link href={`/laws/${jurisdictionId}/${entrySlug(e)}`} className="btn btn-ghost px-3 py-1.5 text-sm">
                     {e.title}
                     {(e.status === "repealed" || e.status === "bill") && (
-                      <span className="rounded-full border border-white px-1.5 text-[0.65rem] uppercase">{STATUS_LABEL_PUBLIC[e.status].split(",")[0]}</span>
+                      <span className="rounded-full border border-current px-1.5 text-[0.65rem] uppercase">{STATUS_LABEL_PUBLIC[e.status].split(",")[0]}</span>
                     )}
                   </Link>
                 </li>

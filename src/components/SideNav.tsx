@@ -47,7 +47,7 @@ export function SideNav({ signedIn: initial }: { signedIn?: boolean }) {
             href={it.href}
             aria-current={isActive(it.href) ? "page" : undefined}
             className={`block rounded-lg border px-3 py-2 text-sm font-medium ${
-              isActive(it.href) ? "border-white" : "border-transparent hover:border-line"
+              isActive(it.href) ? "border-white bg-white text-black" : "border-transparent hover:border-line"
             }`}
           >
             {it.label}
