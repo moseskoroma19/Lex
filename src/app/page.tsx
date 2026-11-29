@@ -7,28 +7,16 @@ import { JURISDICTIONS } from "@/lib/jurisdictions";
 
 const AREAS = CATEGORIES.filter((c) => c.id !== "other");
 
-const STRUCTURE = [
-  "Summary of your situation",
-  "Which jurisdiction's law applies",
-  "Relevant laws and provisions",
-  "Your rights and obligations",
-  "Your options, with pros and cons",
-  "Risks and deadlines",
-  "Recommended next steps",
-  "Verified links to official sources",
-  "Whether you need a lawyer",
-];
-
 export default function Home() {
   return (
     <PublicShell>
-      <section className="grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
+      <section className="max-w-3xl py-12 md:py-16">
         <div>
           <p className="eyebrow mb-4">Your laws</p>
           <h1 className="font-display text-2xl leading-snug font-semibold sm:text-3xl">
             Understand your legal situation, with the law that actually applies to it.
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">
+          <p className="mt-5 text-lg text-muted">
             Describe what happened in plain words. We research the official legislation and case law for your
             jurisdiction and explain your rights, options, risks and next steps, with every source linked and checked.
           </p>
@@ -36,17 +24,6 @@ export default function Home() {
             <Link href="/ask" className="btn btn-primary">Describe your situation</Link>
             <Link href="#how" className="btn btn-ghost">How it works</Link>
           </div>
-        </div>
-        <div className="card p-6">
-          <p className="eyebrow mb-3">Every answer includes</p>
-          <ol className="space-y-2">
-            {STRUCTURE.map((s, i) => (
-              <li key={s} className="flex gap-3 text-sm">
-                <span className="font-mono text-muted">{String(i + 1).padStart(2, "0")}</span>
-                {s}
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
