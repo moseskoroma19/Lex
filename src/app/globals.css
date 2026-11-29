@@ -126,3 +126,7 @@ body {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+.lex-dropdown > summary::-webkit-details-marker {
+  display: none;
+}

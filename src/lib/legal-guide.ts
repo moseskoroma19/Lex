@@ -105,6 +105,20 @@ const STATUS_LABEL: Record<GuideStatus, string> = {
   bill: "BILL, not law",
 };
 
+/** Plain-language status for people reading a guide in the app. */
+export const STATUS_LABEL_PUBLIC: Record<GuideStatus, string> = {
+  in_force: "In force",
+  reform_pending: "In force, reform pending",
+  recent: "Recently enacted",
+  repealed: "Repealed",
+  bill: "Bill, not yet law",
+};
+
+/** Guide notes that apply to a category (notes without categories apply to all). */
+export function guideNotesFor(guide: ResearchGuide, category: string): GuideNote[] {
+  return (guide.notes ?? []).filter((n) => applies(n.categories, category));
+}
+
 function applies(categories: readonly string[] | undefined, category: string): boolean {
   return category === "other" || !categories || categories.includes("all") || categories.includes(category);
 }
