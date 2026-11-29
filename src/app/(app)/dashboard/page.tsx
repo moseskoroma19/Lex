@@ -8,9 +8,9 @@ import { CATEGORIES, categoryLabel } from "@/lib/categories";
 export const metadata = { title: "Dashboard" };
 
 const URGENCY_STYLE: Record<string, string> = {
-  high: "bg-high-soft text-high",
-  medium: "bg-med-soft text-med",
-  low: "bg-low-soft text-low",
+  high: "border border-line bg-high-soft text-high",
+  medium: "border border-line bg-med-soft text-med",
+  low: "border border-line bg-low-soft text-low",
 };
 
 export default async function Dashboard() {

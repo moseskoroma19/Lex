@@ -103,7 +103,7 @@ export function AskPanel(props: Props) {
     <div className="space-y-6">
       {turns.map((t, i) =>
         t.role === "user" ? (
-          <div key={i} className="ml-auto max-w-[85%] rounded-[10px] bg-accent-soft px-4 py-3 text-[0.95rem] whitespace-pre-wrap">
+          <div key={i} className="ml-auto max-w-[85%] rounded-[10px] border border-line bg-accent-soft px-4 py-3 text-[0.95rem] whitespace-pre-wrap">
             {t.text}
           </div>
         ) : t.content.kind === "answer" ? (
