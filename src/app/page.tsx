@@ -24,7 +24,7 @@ export default function Home() {
     <PublicShell>
       <section className="grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
         <div>
-          <p className="eyebrow mb-4">Legal information for where you live</p>
+          <p className="eyebrow mb-4">Your laws</p>
           <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">
             Understand your legal situation, with the law that actually applies to you.
           </h1>
