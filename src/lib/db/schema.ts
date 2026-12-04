@@ -9,6 +9,8 @@ export const users = pgTable("user", {
   email: text("email").unique(),
   emailVerified: timestamp("emailVerified", { mode: "date" }),
   image: text("image"),
+  /** scrypt hash for email and password sign-in (lib/password.ts); null for Google or email-link accounts */
+  passwordHash: text("password_hash"),
   /** Preferred jurisdiction and answer language */
   jurisdictionId: text("jurisdiction_id"),
   language: text("language").default("en"),

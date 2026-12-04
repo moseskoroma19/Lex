@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { AnswerView } from "./AnswerView";
 import { CATEGORIES, LANGUAGES } from "@/lib/categories";
+import { saveLanguage } from "@/lib/language-pref";
 import type { StoredAssistantContent } from "@/lib/matters";
 import type { AssistantStreamEvent } from "@/app/api/assistant/route";
 
@@ -12,7 +13,7 @@ export type ClientTurn = { role: "user"; text: string } | { role: "assistant"; c
 export interface JurisdictionOption {
   id: string;
   name: string;
-  coverage: "core" | "beta";
+  coverage: "core" | "beta" | "general";
 }
 
 interface Props {
@@ -22,6 +23,8 @@ interface Props {
   defaultCategory?: string;
   matterId?: string;
   initialTurns?: ClientTurn[];
+  /** Server-rendered area details, keyed "jurisdictionId:categoryId", shown once an area is picked */
+  areaInfo?: Record<string, ReactNode>;
 }
 
 const STAGE_TEXT: Record<string, string> = {
@@ -41,12 +44,20 @@ export function AskPanel(props: Props) {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<{ stage: string; detail?: string }[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [hint, setHint] = useState<string | null>(null);
+  const questionRef = useRef<HTMLTextAreaElement>(null);
   const matterIdRef = useRef<string | undefined>(props.matterId);
   const isFollowUp = !!props.matterId || turns.length > 0;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (busy || question.trim().length < 10) return;
+    if (busy) return;
+    if (question.trim().length < 10) {
+      setHint(question.trim() ? "Add a little more detail so the answer fits your situation." : "Describe your problem first, in a sentence or two.");
+      questionRef.current?.focus();
+      return;
+    }
+    setHint(null);
     setBusy(true);
     setError(null);
     setProgress([]);
@@ -131,7 +142,7 @@ export function AskPanel(props: Props) {
               ))}
             </ul>
           )}
-          <p className="mt-3 text-xs text-muted">LEX checks official sources before answering. This usually takes one to three minutes.</p>
+          <p className="mt-3 text-xs text-muted">Official sources are checked before answering. This usually takes one to three minutes.</p>
         </div>
       )}
 
@@ -141,7 +152,7 @@ export function AskPanel(props: Props) {
         </div>
       )}
 
-      <form onSubmit={submit} className="card space-y-3 p-4">
+      <form onSubmit={submit} className="space-y-3">
         {!isFollowUp && (
           <div className="grid gap-3 sm:grid-cols-3">
             <label className="text-sm">
@@ -166,8 +177,8 @@ export function AskPanel(props: Props) {
               </select>
             </label>
             <label className="text-sm">
-              <span className="eyebrow mb-1 block">Answer language</span>
-              <select className="field" value={language} onChange={(e) => setLanguage(e.target.value)}>
+              <span className="eyebrow mb-1 block">Language</span>
+              <select className="field" value={language} onChange={(e) => { setLanguage(e.target.value); saveLanguage(e.target.value); }}>
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
                     {l.label}
@@ -176,6 +187,20 @@ export function AskPanel(props: Props) {
               </select>
             </label>
           </div>
+        )}
+        {!isFollowUp && props.jurisdictions.find((j) => j.id === jurisdictionId)?.coverage === "general" && (
+          <p role="note" className="rounded-[10px] border border-white px-4 py-3 text-sm">
+            <strong>General guidance only.</strong> Detailed official sources for{" "}
+            {props.jurisdictions.find((j) => j.id === jurisdictionId)?.name} are not loaded yet, so the answer will explain the usual legal
+            principles without citing specific laws.
+          </p>
+        )}
+        {!isFollowUp && (
+          <p id="ask-intro" className="text-muted">
+            {props.jurisdictions.find((j) => j.id === jurisdictionId)?.coverage === "general"
+              ? "Describe what happened in plain words. We explain your rights, options, risks and next steps in general terms."
+              : "Describe what happened in plain words. We research the official legislation and case law for your jurisdiction and explain your rights, options, risks and next steps, with every source linked and checked."}
+          </p>
         )}
         <label className="block">
           <span className="sr-only">Describe your situation</span>
@@ -187,18 +212,33 @@ export function AskPanel(props: Props) {
                 : "Describe what happened, who is involved, any dates or deadlines, and what you want to achieve. Leave out names and account numbers."
             }
             value={question}
-            onChange={(e) => setQuestion(e.target.value)}
+            ref={questionRef}
+            aria-describedby={hint ? "ask-hint" : undefined}
+            onChange={(e) => {
+              setQuestion(e.target.value);
+              if (hint) setHint(null);
+            }}
             maxLength={8000}
             disabled={busy}
           />
         </label>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-muted">Your question is encrypted and stored in your private dashboard.</p>
-          <button type="submit" className="btn btn-primary" disabled={busy || question.trim().length < 10}>
+          {hint ? (
+            <p id="ask-hint" role="alert" className="text-sm font-semibold">{hint}</p>
+          ) : (
+            <p className="text-xs text-muted">Your question is encrypted and stored in your private dashboard.</p>
+          )}
+          <button type="submit" className="btn btn-primary" disabled={busy}>
             {busy ? "Working…" : isFollowUp ? "Ask follow-up" : "Get guidance"}
           </button>
         </div>
       </form>
+
+      {!isFollowUp && props.areaInfo?.[`${jurisdictionId}:${category}`] && (
+        <div className="border-t border-line pt-6" aria-live="polite">
+          {props.areaInfo[`${jurisdictionId}:${category}`]}
+        </div>
+      )}
     </div>
   );
 }

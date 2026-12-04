@@ -45,12 +45,15 @@ export function jurisdictionContext(opts: {
     .join("\n");
   return `Context for this matter:
 - Today's date: ${today}
-- Jurisdiction: ${j.name}${j.subdivision ? ` (${j.subdivision})` : ""}, ${j.legalSystem.replace("_", " ")} system
+- Jurisdiction: ${j.name}${j.subdivision ? ` (${j.subdivision})` : ""}${j.legalSystem ? `, ${j.legalSystem.replace("_", " ")} system` : ""}
 - Area of law selected by the user: ${categoryLabel(category)} (correct it in the category field if the facts point elsewhere)
 - Answer language: ${languageLabel(language)}
 - Notes for this jurisdiction: ${j.notes}
 - Where the user can find free help: ${j.helpPointer}
 ${j.coverage === "beta" ? "- LEX coverage for this jurisdiction is in beta. Be especially careful to verify sources and say where coverage is thin.\n" : ""}
-Your web tools can only reach these approved sources:
-${sources}${j.guide ? `\n\n${renderGuide(j.guide, category)}` : ""}`;
+${
+  j.coverage === "general"
+    ? `- No official sources for this country are loaded yet and you have no web tools. Give general guidance only: explain the usual legal principles and the questions that decide the outcome, never state a specific statute, section, case, deadline or amount as the law of ${j.name}, return no references, say plainly in the answer that detailed official sources for ${j.name} are not loaded yet, and recommend checking with a qualified local lawyer or legal aid body.`
+    : `Your web tools can only reach these approved sources:\n${sources}`
+}${j.guide ? `\n\n${renderGuide(j.guide, category)}` : ""}`;
 }

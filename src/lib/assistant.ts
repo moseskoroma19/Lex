@@ -43,9 +43,15 @@ function anthropic(): Anthropic {
 
 function tools(j: Jurisdiction): Anthropic.Beta.BetaToolUnion[] {
   const domains = allowedDomains(j);
+  // Without approved sources there is nothing safe to search, so the answer is general guidance only.
+  const research: Anthropic.Beta.BetaToolUnion[] = domains.length
+    ? [
+        { type: "web_search_20260209", name: "web_search", max_uses: 8, allowed_domains: domains },
+        { type: "web_fetch_20260209", name: "web_fetch", max_uses: 8, allowed_domains: domains, max_content_tokens: 30000 },
+      ]
+    : [];
   return [
-    { type: "web_search_20260209", name: "web_search", max_uses: 8, allowed_domains: domains },
-    { type: "web_fetch_20260209", name: "web_fetch", max_uses: 8, allowed_domains: domains, max_content_tokens: 30000 },
+    ...research,
     {
       name: SUBMIT_TOOL,
       description:

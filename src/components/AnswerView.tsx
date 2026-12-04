@@ -207,7 +207,7 @@ export function AnswerView({ answer }: { answer: VerifiedLegalAnswer }) {
 
       <Section title="Legal references">
         {verified.length === 0 && (
-          <p className="mb-3 text-sm text-med">LEX could not verify any sources for this answer. Treat it as general orientation only.</p>
+          <p className="mb-3 text-sm text-med">No sources could be verified for this answer. Treat it as general orientation only.</p>
         )}
         <ul className="space-y-2.5">
           {verified.map((r) => (
@@ -243,7 +243,7 @@ export function AnswerView({ answer }: { answer: VerifiedLegalAnswer }) {
       </Section>
 
       {(answer.uncertainty.notes.length > 0 || answer.clarifying_questions.length > 0) && (
-        <Section title="What LEX is unsure about">
+        <Section title="What is uncertain">
           <p className="mb-2 text-sm">
             Confidence: <Pill level={answer.uncertainty.level === "high" ? "high" : answer.uncertainty.level === "low" ? "low" : "medium"}>
               {answer.uncertainty.level === "high" ? "low confidence" : answer.uncertainty.level === "low" ? "high confidence" : "moderate"}
@@ -268,7 +268,7 @@ export function AnswerView({ answer }: { answer: VerifiedLegalAnswer }) {
       )}
 
       <footer className="border-t border-line pt-4 text-xs text-muted">
-        AI-generated legal information by LEX, {new Date(answer.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
+        AI-generated legal information, {new Date(answer.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.
         Not reviewed by a lawyer. {answer.sources_consulted.length} official source page{answer.sources_consulted.length === 1 ? "" : "s"} consulted.
       </footer>
     </article>

@@ -1,4 +1,5 @@
 import type { ResearchGuide } from "../legal-guide";
+import { GHANA_DETAILS } from "./ghana-details";
 
 /**
  * Ghana research guide.
@@ -19,6 +20,20 @@ import type { ResearchGuide } from "../legal-guide";
 export const GHANA_GUIDE: ResearchGuide = {
   checkedOn: "2026-11-29",
   publisherBase: "https://ghalii.org",
+  publisherName: "GhaLII",
+  amendmentCheck: {
+    on: "2026-11-29",
+    sources: "Judy (judy.legal) amendment records and GhaLII listings",
+    notChecked: [
+      "Marriages Act, 1884-1985",
+      "Rent Control Law, 1982",
+      "Refugee Law, 1992",
+      "Value Added Tax Act, 2025",
+      "Public Procurement (Thresholds for Approving Authorities and Procurement Methods) Regulations, 2025",
+      "Local Government Act, 1993",
+    ],
+  },
+  details: GHANA_DETAILS,
   entries: [
     // ── Applies to every area ───────────────────────────────────────────
     {
@@ -29,6 +44,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Supreme law. Article 11 lists the sources of Ghanaian law, including the common law and customary law. Chapter 5 (Fundamental Human Rights and Freedoms) covers liberty, fair trial, property, equality, privacy, and rights of women, children and persons with disability. Inconsistent laws are void.",
       path: "/akn/gh/act/1992/constitution",
+      amendedBy: ["Constitution of the Republic of Ghana (Amendment) Act, 1996 (Act 527)"],
     },
     {
       title: "Legal Aid Commission Act, 2018",
@@ -93,6 +109,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Offence of trafficking, victim protection and rehabilitation. Amended; GhaLII shows a 2009 consolidation.",
       path: "/akn/gh/act/2005/694",
+      amendedBy: ["Human Trafficking (Amendment) Act, 2009 (Act 784)"],
     },
     {
       title: "Cybersecurity Act, 2020",
@@ -121,6 +138,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["family", "human_rights"],
       status: "in_force",
       note: "Welfare principle, parental duties, maintenance, custody and access, Family Tribunals, child labour. Amended since enactment; confirm the current text.",
+      amendedBy: ["Labour Act, 2003 (Act 651)", "Children's (Amendment) Act, 2016 (Act 937)"],
     },
     {
       title: "Intestate Succession Law, 1985",
@@ -129,6 +147,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["family", "property"],
       status: "reform_pending",
       note: "Distribution of a deceased person's estate when there is no will: shares for the surviving spouse, children, parents and the customary family. An Intestate Succession Bill (2022) to replace it had not been enacted as of mid-2026. Check parliament.gh for its status.",
+      amendedBy: ["Intestate Succession (Amendment) Law, 1991 (PNDCL 264)"],
     },
     {
       title: "Wills Act, 1971",
@@ -153,6 +172,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["family"],
       status: "in_force",
       note: "Registration of customary marriages and divorces. Registration matters for proving the marriage, for example in succession.",
+      amendedBy: ["Customary Marriage and Divorce (Registration) (Amendment) Law, 1991 (PNDCL 263)"],
     },
 
     // ── Employment law ──────────────────────────────────────────────────
@@ -181,6 +201,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["employment", "tax"],
       status: "in_force",
       note: "Three-tier pension scheme, employer and employee SSNIT contributions, and lump sums. Amended since 2008.",
+      amendedBy: ["National Pensions (Amendment) Act, 2014 (Act 883)", "National Pensions (Amendment) Act, 2023 (Act 1091)"],
     },
     {
       title: "Workmen's Compensation Law, 1987",
@@ -189,6 +210,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["employment"],
       status: "in_force",
       note: "Compensation for injury or death arising out of and in the course of employment.",
+      amendedBy: ["National Health Insurance Act, 2012 (Act 852)"],
     },
     {
       title: "Persons with Disability Act, 2006",
@@ -226,6 +248,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Administration, winding up and insolvency of companies, and insolvency practitioners.",
       path: "/akn/gh/act/2020/1015",
+      amendedBy: ["Corporate Insolvency and Restructuring (Amendment) Act, 2020 (Act 1031)"],
     },
     {
       title: "Office of the Registrar of Companies Act, 2020",
@@ -242,6 +265,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["corporate"],
       status: "in_force",
       note: "Registration of sole proprietorships and partnerships trading under a business name.",
+      amendedBy: ["Registration of Business Names (Amendment) Act, 2012 (Act 837)"],
     },
     {
       title: "Incorporated Private Partnerships Act, 1962",
@@ -250,14 +274,16 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["corporate"],
       status: "in_force",
       note: "Formation and registration of incorporated private partnerships.",
+      amendedBy: ["Incorporated Private Partnerships (Amendment) Act, 2012 (Act 836)"],
     },
     {
       title: "Ghana Investment Promotion Centre Act, 2013",
       citation: "Act 865",
       kind: "act",
       categories: ["corporate", "immigration"],
-      status: "in_force",
-      note: "Registration of enterprises with foreign participation, minimum foreign capital requirements, activities reserved for Ghanaians, and immigrant quotas. Amendment proposals have been discussed; confirm the current minimum capital figures.",
+      status: "repealed",
+      note: "Repealed in July 2026 by the Ghana Investment Promotion Authority Act, 2026 (Act 1173), which turned GIPC into an Authority and changed the rules for foreign investors. Do not apply Act 865 to current questions. It covered: registration of enterprises with foreign participation, minimum foreign capital requirements, activities reserved for Ghanaians, and immigrant quotas.",
+      replacedBy: "Ghana Investment Promotion Authority Act, 2026 (Act 1173)",
     },
     {
       title: "Data Protection Act, 2012",
@@ -323,6 +349,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Ghana's partial codification of contract law: frustration, consideration, third-party rights and contracts required to be in writing. The common law fills the gaps.",
       path: "/akn/gh/act/1960/25",
+      amendedBy: ["Contracts (Amendment) Act, 2023 (Act 1114)"],
     },
     {
       title: "Sale of Goods Act, 1962",
@@ -340,6 +367,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["contract", "consumer"],
       status: "in_force",
       note: "Hire purchase agreements, required terms and hirer protections against repossession.",
+      amendedBy: ["Hire-Purchase (Amendment) Decree, 1978 (SMCD 155)"],
     },
     {
       title: "Borrowers and Lenders Act, 2020",
@@ -357,6 +385,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["contract", "consumer"],
       status: "in_force",
       note: "Validity of electronic contracts and signatures, and consumer protections for online transactions.",
+      amendedBy: ["Cybersecurity Act, 2020 (Act 1038)"],
     },
     {
       title: "Alternative Dispute Resolution Act, 2010",
@@ -412,6 +441,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "repealed",
       note: "Apply only to periods before 1 January 2026.",
       replacedBy: "Value Added Tax Act, 2025 (Act 1151)",
+      amendedBy: ["Value Added Tax (Amendment) Act, 2015 (Act 890)", "Value Added Tax (Amendment) (No. 2) Act, 2015 (Act 904)", "Revenue Administration Act, 2016 (Act 915)", "Value Added Tax (Amendment) Act, 2017 (Act 948)", "Value Added Tax (Amendment) (No. 2) Act, 2017 (Act 954)", "Value Added Tax (Amendment) Act, 2018 (Act 970)", "Value Added Tax (Amendment) (No. 2) Act, 2018 (Act 980)", "Value Added Tax (Amendment) Act, 2019 (Act 1005)", "Value Added Tax (Amendment) Act, 2021 (Act 1072)", "Value Added Tax (Amendment) (No. 2) Act, 2022 (Act 1087)"],
     },
     {
       title: "Electronic Transfer Levy Act, 2022",
@@ -420,6 +450,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["tax", "consumer"],
       status: "repealed",
       note: "The E-Levy on electronic transfers was repealed in 2025 and GRA directed it to stop. Apply only to transactions before the repeal.",
+      amendedBy: ["Electronic Transfer Levy (Amendment) Act, 2022 (Act 1089)"],
     },
     {
       title: "Customs Act, 2015",
@@ -428,6 +459,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["tax", "corporate"],
       status: "in_force",
       note: "Import and export duties, customs procedures and penalties. Amended regularly.",
+      amendedBy: ["Customs (Amendment) Act, 2016 (Act 923)", "Customs (Amendment) Act, 2017 (Act 949)", "Customs (Amendment) (No. 2) Act, 2017 (Act 957)", "Customs (Amendment) Act, 2020 (Act 1014)"],
     },
     {
       title: "Exemptions Act, 2022",
@@ -437,6 +469,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Rules for tax exemptions and who may grant them.",
       path: "/akn/gh/act/2022/1083",
+      amendedBy: ["Exemptions (Amendment) Act, 2023 (Act 1110)"],
     },
 
     // ── Immigration ─────────────────────────────────────────────────────
@@ -448,6 +481,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Entry, visas, residence and work permits, immigrant quotas, removal and deportation. Applications go to the Ghana Immigration Service (gis.gov.gh). Amended since 2000.",
       path: "/akn/gh/act/2000/573",
+      amendedBy: ["Immigration (Amendment) Act, 2012 (Act 848)"],
     },
     {
       title: "Immigration Regulations, 2001",
@@ -515,6 +549,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["consumer"],
       status: "in_force",
       note: "Electricity and water tariffs, service standards and consumer complaints to PURC.",
+      amendedBy: ["Public Utilities Regulatory Commission (Amendment) Act, 2010 (Act 800)"],
     },
     {
       title: "Electronic Communications Act, 2008",
@@ -523,6 +558,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["consumer"],
       status: "in_force",
       note: "Telecoms services and consumer complaints to the National Communications Authority.",
+      amendedBy: ["Electronic Communications (Amendment) Act, 2009 (Act 786)", "Electronic Communications (Amendment) Act, 2016 (Act 910)", "Electronic Communications (Amendment) Act, 2019 (Act 1006)"],
     },
 
     // ── Human rights ────────────────────────────────────────────────────
@@ -570,6 +606,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["other", "criminal", "family", "property", "contract"],
       status: "in_force",
       note: "Structure and jurisdiction of the courts, including District and Circuit Court monetary limits. Limits are changed by amendment, so confirm the current figures.",
+      amendedBy: ["Courts (Amendment) Act, 2002 (Act 620)", "Courts (Amendment) Act, 2004 (Act 674)"],
     },
     {
       title: "High Court (Civil Procedure) Rules, 2004",
@@ -578,6 +615,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       categories: ["other", "contract", "property", "corporate"],
       status: "in_force",
       note: "Civil procedure in the High Court, including time limits for responding to a writ. Amended several times.",
+      amendedBy: ["Civil Proceedings (Fees and Allowances) Rules, 2007 (C.I. 55)", "High Court (Civil Procedure) (Amendment) Rules, 2014 (C.I. 87)", "High Court (Civil Procedure) (Amendment) Rules, 2016 (C.I. 101)", "High Court (Civil Procedure) (Amendment) (No. 2) Rules, 2016 (C.I. 102)", "High Court (Civil Procedure) (Amendment) Rules, 2019 (C.I. 122)", "High Court (Civil Procedure) (Amendment) Rules, 2020 (C.I. 133)"],
     },
     {
       title: "Evidence Act, 1975",
@@ -602,8 +640,9 @@ export const GHANA_GUIDE: ResearchGuide = {
       citation: "L.I. 2180",
       kind: "li",
       categories: ["criminal", "consumer"],
-      status: "reform_pending",
-      note: "Detailed rules under the Road Traffic Act: licensing categories, vehicle equipment, commercial vehicles, fines and spot fines. The Ministry of Transport has been consulting on a review; check for amending regulations.",
+      status: "repealed",
+      note: "Repealed on 28 May 2026 by the Road Traffic Regulations, 2026 (L.I. 2519), which set new offences, fines and penalties. Do not apply L.I. 2180 to current questions.",
+      replacedBy: "Road Traffic Regulations, 2026 (L.I. 2519)",
     },
 
     // ── Government, public service and accountability ───────────────────
@@ -615,6 +654,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Metropolitan, Municipal and District Assemblies: their functions, by-laws, permits, property rates and fees. Relevant to building permits, business operating permits and local levies.",
       path: "/akn/gh/act/2016/936",
+      amendedBy: ["National Roads Authority Act, 2024 (Act 1118)"],
     },
     {
       title: "Local Government Act, 1993",
@@ -716,6 +756,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Functions and powers of the Bank of Ghana, including monetary policy, currency and supervision of financial institutions. Amended since 2002.",
       path: "/akn/gh/act/2002/612",
+      amendedBy: ["Bank of Ghana (Amendment) Act, 2016 (Act 918)"],
     },
 
     // ── Real estate, natural resources and energy ───────────────────────
@@ -736,6 +777,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Ownership of minerals by the State, mining licences, small-scale mining, compensation for surface rights holders and the Minerals Commission. GhaLII shows a 2019 consolidation; it has been amended several times.",
       path: "/akn/gh/act/2006/703",
+      amendedBy: ["Nuclear Regulatory Authority Act, 2015 (Act 895)", "Minerals and Mining (Amendment) Act, 2015 (Act 900)", "Minerals and Mining (Amendment) Act, 2019 (Act 995)", "Ghana Gold Board Act, 2025 (Act 1140)"],
     },
     {
       title: "National Petroleum Authority Act, 2005",
@@ -754,6 +796,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Licensing of electricity and natural gas operators and energy efficiency standards. Tariffs and consumer complaints are for PURC under Act 538.",
       path: "/akn/gh/act/1997/541",
+      amendedBy: ["Energy Commission (Amendment) Act, 2016 (Act 933)"],
     },
 
     // ── Intellectual property ───────────────────────────────────────────
@@ -765,6 +808,7 @@ export const GHANA_GUIDE: ResearchGuide = {
       status: "in_force",
       note: "Protection of literary, musical, artistic and audiovisual works, folklore, ownership and licensing, infringement and remedies, and the Copyright Office. Replaced the Copyright Law, 1985 (PNDCL 110).",
       path: "/akn/gh/act/2005/690",
+      amendedBy: ["Copyright (Amendment) Act, 2009 (Act 788)"],
     },
 
     // ── International treaties ──────────────────────────────────────────

@@ -109,3 +109,56 @@ describe("Ghana research guide", () => {
     expect(ref.verified).toBe(false);
   });
 });
+
+describe("Ghana law pages", () => {
+  it("gives every law a unique page slug", async () => {
+    const { entrySlug } = await import("@/lib/legal-guide");
+    const slugs = GHANA_GUIDE.entries.map(entrySlug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of slugs) expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it("only has detail for laws in the guide, with sourced PDFs and contents", async () => {
+    const { findEntry } = await import("@/lib/legal-guide");
+    for (const [slug, d] of Object.entries(GHANA_GUIDE.details ?? {})) {
+      expect(findEntry(GHANA_GUIDE, slug), slug).toBeDefined();
+      expect(d.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (d.pdf) {
+        // GhaLII forbids bulk download and is CC BY-NC: PDFs come from official government sites.
+        expect(new URL(d.pdf.url).hostname.endsWith(".gov.gh"), slug).toBe(true);
+        expect(d.pdf.edition.length).toBeGreaterThan(10);
+      }
+      if (d.contents?.length) expect(d.contentsSource, slug).toBeDefined();
+    }
+  });
+
+  it("has a page for the Constitution with its official PDF", async () => {
+    const { findEntry } = await import("@/lib/legal-guide");
+    const d = GHANA_GUIDE.details?.["constitution-of-the-republic-of-ghana-1992"];
+    expect(findEntry(GHANA_GUIDE, "constitution-of-the-republic-of-ghana-1992")?.kind).toBe("constitution");
+    expect(d?.pdf?.url).toMatch(/^https:\/\/audit\.gov\.gh\//);
+    expect(d?.contents?.length).toBe(27);
+  });
+});
+
+describe("Ghana amendment records", () => {
+  it("only lists real guide titles as not checked", () => {
+    const titles = new Set(GHANA_GUIDE.entries.map((e) => e.title));
+    for (const t of GHANA_GUIDE.amendmentCheck?.notChecked ?? []) expect(titles.has(t), t).toBe(true);
+  });
+
+  it("gives every law an amendments line", async () => {
+    const { amendmentsText } = await import("@/lib/legal-guide");
+    for (const e of GHANA_GUIDE.entries) expect(amendmentsText(GHANA_GUIDE, e).length, e.title).toBeGreaterThan(5);
+    const dv = GHANA_GUIDE.entries.find((e) => e.title === "Domestic Violence Act, 2007")!;
+    expect(amendmentsText(GHANA_GUIDE, dv)).toMatch(/^No amendments found as of 29 November 2026/);
+  });
+
+  it("marks laws repealed in 2026", () => {
+    const gipc = GHANA_GUIDE.entries.find((e) => e.citation === "Act 865")!;
+    expect(gipc.status).toBe("repealed");
+    expect(gipc.replacedBy).toMatch(/Act 1173/);
+    const rtr = GHANA_GUIDE.entries.find((e) => e.citation === "L.I. 2180")!;
+    expect(rtr.status).toBe("repealed");
+  });
+});

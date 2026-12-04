@@ -10,7 +10,7 @@ LEX provides legal information, not legal advice. This is shown throughout the a
 
 - **Next.js 16** (App Router, TypeScript, Tailwind CSS 4). Deploys to Vercel with no extra config.
 - **Claude** via `@anthropic-ai/sdk` (model `claude-opus-5-5`, streaming, server-side refusal fallback).
-- **Auth.js v5** with Google and/or email magic links (Resend), database sessions.
+- **Auth.js v5** with email and password (scrypt-hashed, always on), plus optional Google and email magic links (Resend). JWT sessions in an encrypted httpOnly cookie.
 - **Postgres** via Drizzle ORM (Neon, Supabase or any Postgres).
 - **AES-256-GCM** application-level encryption for questions, answers and matter titles.
 
@@ -38,7 +38,8 @@ LEX provides legal information, not legal advice. This is shown throughout the a
 src/
   app/
     page.tsx                  Landing page
-    signin/                   Sign-in (Google, email link)
+    signin/                   Sign-in (email and password; optional Google, email link)
+    signup/                   Create an account with email and password
     (app)/dashboard/          Personal dashboard of matters
     (app)/ask/                New question (jurisdiction auto-suggested from location on Vercel)
     (app)/matters/[id]/       A matter: answers plus follow-up questions
@@ -76,7 +77,7 @@ Web search and web fetch must be enabled for your organization in the Claude Con
 
 1. Push this repository to GitHub and import it in Vercel.
 2. Create a Postgres database (Vercel Marketplace: Neon or Supabase) and set `DATABASE_URL`.
-3. Set `ANTHROPIC_API_KEY`, `AUTH_SECRET`, `ENCRYPTION_KEY` and at least one sign-in provider (see `.env.example`).
+3. Set `ANTHROPIC_API_KEY`, `AUTH_SECRET` and `ENCRYPTION_KEY` (see `.env.example`). Email and password sign-in works with no extra setup; Google and email links are optional. Run `npm run db:migrate` after pulling, to add the password column.
    For Google sign-in, add `https://YOUR-DOMAIN/api/auth/callback/google` as an authorised redirect URI.
 4. Run `npm run db:migrate` once against the production database.
 5. In Vercel, Settings > Domains, add your domain and set the DNS records Vercel shows you.

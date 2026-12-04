@@ -92,7 +92,7 @@ export async function POST(req: Request) {
               ? { kind: "message", text: result.text }
               : {
                   kind: "message",
-                  text: "LEX can't help with this request. If you are facing a legal problem, please contact a licensed lawyer or a legal aid service in your area.",
+                  text: "This request can't be helped with here. If you are facing a legal problem, please contact a licensed lawyer or a legal aid service in your area.",
                 };
         await addAssistantTurn({
           userId,
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
       } catch (err) {
         console.error("assistant error", err);
         let message = err instanceof Error ? err.message : "Something went wrong.";
-        if (err instanceof Anthropic.RateLimitError) message = "LEX is busy right now. Please try again in a minute.";
+        if (err instanceof Anthropic.RateLimitError) message = "The service is busy right now. Please try again in a minute.";
         else if (err instanceof Anthropic.APIError) message = "The AI service returned an error. Please try again.";
         send({ type: "error", message });
       } finally {

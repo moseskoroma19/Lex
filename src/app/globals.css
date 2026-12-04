@@ -75,28 +75,38 @@ body {
   gap: 0.5rem;
   border-radius: 8px;
   padding: 0.6rem 1rem;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9rem;
-  transition: opacity 0.15s;
+  letter-spacing: 0.01em;
+  transition: background-color 0.15s, box-shadow 0.15s;
 }
 .btn:disabled {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: not-allowed;
 }
-.btn-primary {
-  background: #000000;
-  color: #ffffff;
-  border: 2px solid #ffffff;
-  font-weight: 600;
+/* Every button: white fill, black text. Primary and ghost look the same by design. */
+.btn-primary,
+.btn-ghost,
+.btn-white {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
 }
 .btn-primary:hover:not(:disabled),
-.btn-ghost:hover:not(:disabled) {
-  background: #1a1a1a;
+.btn-ghost:hover:not(:disabled),
+.btn-white:hover:not(:disabled) {
+  background: #e4e4e4;
+  border-color: #e4e4e4;
 }
-.btn-ghost {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
+.btn-primary:active:not(:disabled),
+.btn-ghost:active:not(:disabled),
+.btn-white:active:not(:disabled) {
+  background: #cfcfcf;
+}
+.btn:focus-visible,
+.btn-white:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .field {

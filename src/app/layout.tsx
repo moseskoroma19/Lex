@@ -9,7 +9,7 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 export const metadata: Metadata = {
   title: { default: "LEX Legal Assistant", template: "%s · LEX" },
   description:
-    "Understand the law where you live. LEX explains your rights, options and next steps for your jurisdiction, with verified sources.",
+    "Understand the law where you live. See your rights, options and next steps for your jurisdiction, with verified sources.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#000000" };

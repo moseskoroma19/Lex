@@ -61,7 +61,7 @@ describe("verifyReferences", () => {
   it("flags a plausible but never-retrieved url (fabrication)", () => {
     const [r] = verifyReferences({ ...base, references: [ref("R1", "https://www.legislation.gov.uk/ukpga/1988/50/section/8")] }, retrieved, domains);
     expect(r.verified).toBe(false);
-    expect(r.verification_note).toMatch(/could not match/);
+    expect(r.verification_note).toMatch(/could not be matched/);
   });
 
   it("flags off-list domains even if retrieved", () => {

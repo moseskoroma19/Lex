@@ -24,7 +24,7 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
   if (!c || c.id === "other") notFound();
 
   const withGuide = JURISDICTIONS.filter((j) => j.guide);
-  const without = JURISDICTIONS.filter((j) => !j.guide);
+  const without = JURISDICTIONS.filter((j) => !j.guide && j.coverage !== "general");
 
   return (
     <PublicShell>
@@ -34,7 +34,7 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
           <h1 className="font-display text-4xl font-semibold">{c.label}</h1>
           <p className="mt-4 max-w-3xl text-lg">{c.description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/ask?category=${c.id}`} className="btn btn-primary">Ask LEX about {c.label.toLowerCase()}</Link>
+            <Link href={`/ask?category=${c.id}`} className="btn btn-primary">Describe your {c.label.toLowerCase()} problem</Link>
           </div>
         </div>
 
@@ -49,11 +49,8 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
                   Relevant laws in{" "}
                   <Link href={`/jurisdictions/${j.id}`} className="underline underline-offset-4">{j.name}</Link>
                 </h2>
-                <p className="mt-2 text-sm text-muted">
-                  {entries.length} {entries.length === 1 ? "law" : "laws"} LEX starts from for {c.label.toLowerCase()} in {j.name}.
-                </p>
               </div>
-              <GuideList guide={guide} entries={entries} />
+              <GuideList jurisdictionId={j.id} entries={entries} />
               <GuideNotes notes={notes} />
               <GuideCaveat guide={guide} />
             </section>
@@ -63,8 +60,9 @@ export default async function AreaPage({ params }: { params: Promise<{ id: strin
         <section className="space-y-4">
           <h2 className="font-display text-2xl font-semibold">Other jurisdictions</h2>
           <p className="max-w-3xl text-sm text-muted">
-            LEX does not have a research guide for these yet. It still answers {c.label.toLowerCase()} questions for them by searching
-            their official sources, and links every source it cites.
+            There is no list of main laws for these yet. Questions about {c.label.toLowerCase()} are still answered by searching their
+            official sources, with every source linked. For every other country, answers give general guidance until official sources are
+            added.
           </p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {without.map((j) => (

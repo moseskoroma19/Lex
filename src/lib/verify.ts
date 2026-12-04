@@ -70,7 +70,7 @@ export function verifyReferences(
       return { ...ref, verified: false, verification_note: "This link is not on an approved official source for the jurisdiction." };
     }
     if (!seen.has(norm)) {
-      return { ...ref, verified: false, verification_note: "LEX could not match this link to a page it actually retrieved while answering." };
+      return { ...ref, verified: false, verification_note: "This link could not be matched to a page actually retrieved while answering." };
     }
     return { ...ref, verified: true };
   });

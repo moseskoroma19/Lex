@@ -29,7 +29,6 @@ export default async function Dashboard() {
             {session.user.name ? `Welcome, ${session.user.name.split(" ")[0]}` : "Your legal matters"}
           </h1>
         </div>
-        <Link href="/ask" className="btn btn-primary">New question</Link>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -51,8 +50,7 @@ export default async function Dashboard() {
         <h2 className="mb-3 font-display text-xl font-semibold">Matters</h2>
         {matters.length === 0 ? (
           <div className="card p-6">
-            <p className="text-muted">No matters yet. Start with an area of law:</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {CATEGORIES.filter((c) => c.id !== "other").map((c) => (
                 <Link key={c.id} href={`/ask?category=${c.id}`} className="rounded-full border border-line px-3 py-1 text-sm hover:bg-sunk">
                   {c.label}

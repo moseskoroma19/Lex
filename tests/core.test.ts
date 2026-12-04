@@ -1,3 +1,4 @@
+import { COUNTRIES } from "@/lib/countries";
 import { describe, expect, it, beforeAll } from "vitest";
 import { randomBytes } from "node:crypto";
 import { decrypt, encrypt, decryptJson, encryptJson } from "@/lib/crypto";
@@ -24,9 +25,16 @@ describe("crypto", () => {
 });
 
 describe("jurisdictions", () => {
-  it("have unique ids and at least one source each", () => {
+  it("have unique ids, and sources unless general guidance only", () => {
     expect(new Set(JURISDICTIONS.map((j) => j.id)).size).toBe(JURISDICTIONS.length);
-    for (const j of JURISDICTIONS) expect(allowedDomains(j).length).toBeGreaterThan(0);
+    for (const j of JURISDICTIONS) {
+      if (j.coverage === "general") expect(allowedDomains(j)).toEqual([]);
+      else expect(allowedDomains(j).length).toBeGreaterThan(0);
+    }
+  });
+  it("cover every country, with Ghana first", () => {
+    expect(JURISDICTIONS[0].id).toBe("gh");
+    for (const [code] of COUNTRIES) expect(JURISDICTIONS.some((j) => j.country === code)).toBe(true);
   });
   it("US states inherit federal sources", () => {
     expect(allowedDomains(getJurisdiction("us-ca")!)).toContain("uscode.house.gov");
@@ -35,7 +43,8 @@ describe("jurisdictions", () => {
     expect(suggestJurisdiction("US", "CA")?.id).toBe("us-ca");
     expect(suggestJurisdiction("GB", "ENG")?.id).toBe("gb-eng");
     expect(suggestJurisdiction("GH", null)?.id).toBe("gh");
-    expect(suggestJurisdiction("FR", null)).toBeUndefined();
+    expect(suggestJurisdiction("FR", null)?.id).toBe("fr");
+    expect(suggestJurisdiction("ZZ", null)).toBeUndefined();
     expect(suggestJurisdiction(null, null)).toBeUndefined();
   });
 });
